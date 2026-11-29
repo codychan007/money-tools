@@ -1,32 +1,37 @@
 // ============================================================
-// 理財體檢「過關」動畫：每一關第一次完成，畫面中間彈出開鎖卡，2.5 秒後自己消失
+// 理財體檢「過關」動畫：每一關第一次完成就記低，去到下一頁先彈開鎖卡。
+// 健康檢查 → 月薪分配頁播「第 1 關」；月薪分配 → 目標計算頁播「第 2 關」；
+// 目標計算 → 總結頁播「3 關全部過關」。彈出後自己消失。
 // 3 關全部完成：加彩紙。只係裝飾，唔會擋住任何嘢；撳一下即刻收埋。
 // 同一個瀏覽器每關只播一次（hkmc-unlock-seen）。
-// 未播得切就轉咗頁（例如撳咗「下一步」）：留低 pending，下一頁再播。
+// 唔好喺完成嗰頁彈：月薪頁一改數字就 saveStep，舊邏輯再等約 1 秒冇輸入就播，
+// 所以未撳去目標計算、停喺第 2 步結果頁都會彈出。
 // ============================================================
 import { t } from './i18n.js';
 import { esc } from './esc.js';
 
 const SEEN = 'hkmc-unlock-seen', PENDING = 'hkmc-unlock-pending';
 const ORDER = ['health', 'salary', 'goal'];
+const NEXT = { health: 'salary', salary: 'goal', goal: 'checkup' };
 const NAMES = { salary: ['月薪分配', 'Salary split'], goal: ['目標計算', 'Goal planner'] };
 const IDLE_MS = 1000, SHOW_MS = 3500;   // 多咗一句打氣說話，留多 1 秒睇
 
 const get = k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } };
 const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* 唔俾儲存就算 */ } };
+const pageKey = () => location.pathname.split('/').filter(Boolean).pop() || '';
+const dueHere = (pending = get(PENDING)) => pending.filter(step => NEXT[step] === pageKey());
 
 let timer = null, lastInput = 0;
 document.addEventListener('input', () => { lastInput = Date.now(); }, true);
 
-/** saveStep 第一次完成某關時叫：記低，等訪客停手先播（免得打字途中彈出嚟） */
+/** saveStep 第一次完成某關時叫：只記低，等去到下一頁先播 */
 export function queueUnlock(step) {
-  if (get(SEEN).includes(step)) return;
+  if (get(SEEN).includes(step) || !NEXT[step]) return;
   const p = get(PENDING); if (!p.includes(step)) set(PENDING, [...p, step]);
-  schedule();
 }
 
-/** 頁面載入時叫：上一頁未播嘅補返 */
-export function showPendingUnlock() { if (get(PENDING).length) schedule(600); }
+/** 頁面載入時叫：而家呢頁係邊關嘅下一頁，就播邊關 */
+export function showPendingUnlock() { if (dueHere().length) schedule(600); }
 
 function schedule(delay = IDLE_MS) {
   clearTimeout(timer);
@@ -38,9 +43,11 @@ function schedule(delay = IDLE_MS) {
 }
 
 function play() {
-  const p = get(PENDING); if (!p.length) return;
-  // 一次過完成幾關都只播最後嗰關
-  const step = ORDER.filter(s => p.includes(s)).pop();
+  const pending = get(PENDING);
+  const ready = dueHere(pending);
+  if (!ready.length) return;
+  // 只播「下一頁就係呢度」嗰關。未到站嘅其他 pending 留低。
+  const step = ORDER.filter(s => ready.includes(s)).pop();
   const n = ORDER.indexOf(step) + 1, last = n === 3;
   const title = last ? t('3 關全部過關！', 'All 3 levels cleared!') : t(`第 ${n} 關過關！`, `Level ${n} cleared!`);
   const sub = last
@@ -69,8 +76,8 @@ function play() {
       <div class="unlock-cheer">${esc(cheer)}</div>
       <div class="unlock-sub">${esc(sub)}</div>
     </div>`;
-  set(PENDING, []);
-  set(SEEN, [...new Set([...get(SEEN), ...p])]);
+  set(PENDING, pending.filter(s => s !== step));
+  set(SEEN, [...new Set([...get(SEEN), step])]);
   document.body.appendChild(el);
   requestAnimationFrame(() => el.classList.add('show'));
   if (last) confetti(el);
