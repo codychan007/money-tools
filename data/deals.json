@@ -1,7 +1,7 @@
 {
   "_說明": "優惠回贈。每兩星期由自動程序（或人手）按官方條款更新。每項必須有 url（官方條款或官方網頁）同 verifiedOn（核實日期）。categories 只可用：dining 餐飲、online 網購、transport 交通、travel 旅遊、supermarket 超市。expiry 過咗會自動隱藏；null 代表官方未列明完結日期。改完請執行 python scripts/validate_deals.py 檢查。 英文版：每項要有 title_en、type_en、highlight_en、conditions_en（同 conditions 一樣多項）；rate 有中文字就要加 rate_en。",
-  "updatedOn": "2026-11-15",
-  "reviewBy": "2026-12-03",
+  "updatedOn": "2026-12-01",
+  "reviewBy": "2026-12-19",
   "categories": {
     "dining": "餐飲",
     "online": "網購",
@@ -42,7 +42,7 @@
       "start": "2026-09-01",
       "expiry": "2027-02-28",
       "url": "https://www.aeon.com.hk/tc/pdf/credit-card/AEONCARDWAKUWAKU_RBBD_TC.pdf",
-      "verifiedOn": "2026-11-15"
+      "verifiedOn": "2026-12-01"
     },
     {
       "title": "Citi 八達通信用卡",
@@ -66,7 +66,7 @@
       "start": "2026-09-01",
       "expiry": "2027-06-30",
       "url": "https://www1.citibank.com.hk/chinese/credit-cards/octopus-cards",
-      "verifiedOn": "2026-11-15"
+      "verifiedOn": "2026-12-01"
     },
     {
       "title": "滙豐信用卡：八達通自動增值",
@@ -93,34 +93,7 @@
       "start": "2026-02-01",
       "expiry": "2027-01-31",
       "url": "https://retailbank.hsbc.com.hk/promo/octopus-aavs/zh-hk/home/",
-      "verifiedOn": "2026-11-15"
-    },
-    {
-      "title": "工銀亞洲銀聯信用卡",
-      "title_en": "ICBC (Asia) UnionPay Credit Card",
-      "type": "信用卡",
-      "type_en": "Credit card",
-      "categories": [
-        "travel"
-      ],
-      "rate": "高達 7%",
-      "rate_en": "Up to 7%",
-      "highlight": "海外實體店外幣簽賬高達 7% 現金回贈",
-      "highlight_en": "Up to 7% cash rebate on foreign currency spending at overseas physical stores",
-      "conditions": [
-        "每月海外合資格簽賬滿 HK$10,000 先有額外 5%",
-        "額外回贈每月上限 HK$500，推廣期上限 HK$1,500；總額 HK$100,000 先到先得",
-        "內地及香港簽賬、網上簽賬、Apple Pay 及雲閃付不計"
-      ],
-      "conditions_en": [
-        "The extra 5% applies only with eligible overseas spending of HK$10,000 or more in the month",
-        "Extra rebate capped at HK$500 a month and HK$1,500 for the promotion period; HK$100,000 in total, first come first served",
-        "Mainland and Hong Kong spending, online spending, Apple Pay and UnionPay QuickPass excluded"
-      ],
-      "start": "2026-10-01",
-      "expiry": "2026-12-31",
-      "url": "https://www.icbcasia.com/hk/tc/promotion/unionpay-overseas-cash-rebate.html",
-      "verifiedOn": "2026-11-15"
+      "verifiedOn": "2026-12-01"
     },
     {
       "title": "中銀 Chill World Mastercard",
@@ -145,7 +118,7 @@
       "start": null,
       "expiry": "2026-12-31",
       "url": "https://www.bochk.com/dam/boccreditcard/chillcard/chill_offer_tnc_tc.pdf",
-      "verifiedOn": "2026-11-15"
+      "verifiedOn": "2026-12-01"
     },
     {
       "title": "Mox Credit",
@@ -169,7 +142,7 @@
       "start": null,
       "expiry": null,
       "url": "https://mox.com/zh/promotions/cashback-with-mox-credit/",
-      "verifiedOn": "2026-11-15"
+      "verifiedOn": "2026-12-01"
     },
     {
       "title": "滙豐信用卡：中國內地餐飲簽賬獎賞",
@@ -199,7 +172,7 @@
       "start": "2026-07-01",
       "expiry": "2026-12-31",
       "url": "https://www.redhotoffers.hsbc.com.hk/media/112417288/2026RedHotSpendingRewards_MainlandChina_Tnc_TC.pdf",
-      "verifiedOn": "2026-11-15"
+      "verifiedOn": "2026-12-01"
     },
     {
       "title": "滙豐信用卡：foodpanda 外賣 5% 回贈",
@@ -230,7 +203,7 @@
       "start": "2026-01-03",
       "expiry": "2026-12-30",
       "url": "https://www.redhotoffers.hsbc.com.hk/media/101115438/tnc_HeroDining2026_Foodpanda_TC.pdf",
-      "verifiedOn": "2026-11-15"
+      "verifiedOn": "2026-12-01"
     },
     {
       "title": "滙豐 Red 信用卡",
@@ -256,7 +229,7 @@
       "start": null,
       "expiry": null,
       "url": "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/",
-      "verifiedOn": "2026-11-27"
+      "verifiedOn": "2026-12-01"
     },
     {
       "title": "恒生 MMPOWER World Mastercard",
@@ -283,34 +256,7 @@
       "start": null,
       "expiry": "2026-12-31",
       "url": "https://www.hangseng.com/zh-hk/personal/cards/products/mmpower-card/",
-      "verifiedOn": "2026-11-27"
-    },
-    {
-      "title": "信銀國際 Motion 信用卡",
-      "title_en": "CNCBI Motion Credit Card",
-      "type": "信用卡",
-      "type_en": "Credit card",
-      "categories": [
-        "dining",
-        "online"
-      ],
-      "rate": "6%",
-      "highlight": "食肆及網上簽賬 6% 現金回贈",
-      "highlight_en": "6% cash rebate on dining and online spending",
-      "conditions": [
-        "每曆月累積合資格簽賬滿 HK$3,800",
-        "額外回贈每月上限 HK$200",
-        "酒店餐飲、宴會、美食廣場同電子錢包等不計"
-      ],
-      "conditions_en": [
-        "HK$3,800 eligible spending each calendar month",
-        "Extra rebate capped at HK$200 a month",
-        "Hotel dining, banquets, food courts and e-wallets excluded"
-      ],
-      "start": "2026-07-01",
-      "expiry": "2026-12-31",
-      "url": "https://www.cncbinternational.com/_document/personal/motion_credit_card/tc/motion_cardcvp_tnc_tc.pdf",
-      "verifiedOn": "2026-11-27"
+      "verifiedOn": "2026-12-01"
     },
     {
       "title": "富邦 iN ShopBack Visa 白金卡",
@@ -336,7 +282,7 @@
       "start": "2026-06-29",
       "expiry": "2026-12-31",
       "url": "https://www.fubonbank.com.hk/tc/cards/credit-card-products/inshopbackcard.html",
-      "verifiedOn": "2026-11-27"
+      "verifiedOn": "2026-12-01"
     },
     {
       "title": "Citi Cash Back 信用卡",
@@ -352,18 +298,18 @@
       "highlight_en": "2% on local dining, local hotels and foreign currency spending, 1% on everything else, no cap",
       "conditions": [
         "餐飲同酒店要喺香港以港幣簽賬",
-        "宴會同私人活動不計",
-        "自動回贈，冇上限"
+        "宴會、私人活動及酒店／百貨公司／會所內食肆不計",
+        "累積回贈滿 HK$200 先會入帳；現金回贈冇上限"
       ],
       "conditions_en": [
         "Dining and hotel spending must be in Hong Kong, in HKD",
-        "Banquets and private functions excluded",
-        "Automatic rebate, no cap"
+        "Banquets, private functions and outlets inside hotels, department stores or clubs excluded",
+        "Cash back is credited once the accumulated amount reaches HK$200; no cap on cash back"
       ],
       "start": null,
       "expiry": null,
-      "url": "https://www.citibank.com.hk/chinese/credit-cards/cash-back-card",
-      "verifiedOn": "2026-11-27"
+      "url": "https://www.citibank.com.hk/ch/credit-cards/cashback-card/index.html",
+      "verifiedOn": "2026-12-01"
     },
     {
       "title": "渣打 Simply Cash Visa 卡",
@@ -380,19 +326,19 @@
       "highlight": "本地簽賬 1.5%、外幣簽賬 2% 現金回贈，唔分商戶、冇上限",
       "highlight_en": "1.5% cash back on local spending and 2% on foreign currency, any merchant, no cap",
       "conditions": [
-        "年薪 HK$96,000 或以上",
+        "年薪 HK$144,000 或以上",
         "回贈存入 360° 獎賞平台，最少 HK$50 先可以換現金",
         "簡單：唔使記類別"
       ],
       "conditions_en": [
-        "Annual income of HK$96,000 or above",
+        "Annual income of HK$144,000 or above",
         "Cash back goes to the 360° Rewards platform; minimum HK$50 to redeem",
         "Simple: no categories to track"
       ],
       "start": null,
       "expiry": null,
       "url": "https://www.sc.com/hk/zh/credit-cards/simplycash/",
-      "verifiedOn": "2026-11-27"
+      "verifiedOn": "2026-12-01"
     }
   ]
 }
