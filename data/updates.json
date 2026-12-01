@@ -2,6 +2,34 @@
   "_說明": "市場解讀清單。每兩星期：① 把 PDF 放入 content/updates/（檔名用英文或數字，例如 2026-11-02.pdf）；② 喺下面 posts 最頂加一項。status：published（公開）或 draft（草稿）。highlights 係 3–5 句重點，會直接寫入網頁俾搜尋引擎同讀者睇（建議填寫，唔填都得）。部署時會自動生成 /updates/<id>/ 頁面。 英文版：每期加 title_en、summary_en、highlights_en（同 highlights 一樣多句）、period_en。有英文 PDF 就加 file_en（例如 /content/updates/2026-11-17-en.pdf），英文頁先會連去英文檔；冇 file_en 嘅舊期，英文頁繼續用 file 嘅中文 PDF。",
   "posts": [
     {
+      "id": "2026-12-01",
+      "date": "2026-12-01",
+      "dataAsOf": "2026-11-30",
+      "period": "2026-11-17 至 2026-11-30",
+      "period_en": "17–30 November 2026",
+      "title": "雙週市場快訊（第 4 期）：科技股先急跌後反彈、黃仁勳復位、北京出動「國家隊」",
+      "title_en": "Bi-weekly market update (Issue 4): Tech slumps, then rebounds; Huang returns, Beijing steps in",
+      "summary": "科技股先急跌後反彈：輝達業績勝預期、黃仁勳復任，納指自 11 月 20 日低位 +8.2%，但 11 月全月仍跌 3.8%。兩週計標普 -1.0%、恒指 -3.6%。Anthropic 19 日上市首日較招股價升 17%。12 月 9 日加 0.25 厘機會 95.9%。數據截至 11 月 30 日已完成收市，香港時間 12 月 1 日上午截稿。",
+      "summary_en": "Tech slumped, then rebounded: Nvidia beat forecasts and Jensen Huang was reinstated; the Nasdaq rose 8.2% from its 20 November low but still fell 3.8% in November. Over the two weeks the S&P 500 was down 1.0% and the Hang Seng 3.6%. Anthropic listed on 19 November and rose 17% from the offer price on day one. Markets priced a 0.25-point hike on 9 December at 95.9%. Figures use completed closes on 30 November, cut off on the morning of 1 December Hong Kong time.",
+      "file": "/content/updates/2026-12-01.pdf",
+      "file_en": "/content/updates/2026-12-01-en.pdf",
+      "status": "published",
+      "highlights": [
+        "美股中段跌入調整：11 月 20 日標普跌 3.7%，納指單日 -5.3%，當週道指跌 8%，標普同道指齊齊跌入調整區間。",
+        "其後大幅回勇：輝達 17 日收入 1,158 億美元、按年升 103%，23 日黃仁勳復任；納指自 11 月 20 日低位 +8.2%，但 11 月全月仍跌 3.8%。",
+        "Anthropic 19 日掛牌，首日較招股價升 17%，規模創紀錄；翌日跟隨大市回吐。",
+        "核心通脹按年 3.3%；12 月 9 日加 0.25 厘機會 95.9%。兩週計標普 -1.0%、納指 -0.1%、道指 -1.5%、恒指 -3.6%。",
+        "北京 27 日表明加強「國家隊」托市後，恒指當日升 2.1%，兩週計仍跌。市場數據截至 11 月 30 日已完成收市（香港時間 12 月 1 日上午截稿）。"
+      ],
+      "highlights_en": [
+        "A mid-period correction: on 20 November the S&P 500 fell 3.7% and the Nasdaq 5.3%; the Dow dropped 8% that week. Both the S&P 500 and the Dow entered a correction.",
+        "Then a sharp bounce: Nvidia on 17 November reported $115.8 billion of revenue, up 103% year on year, and Huang was reinstated on the 23rd. The Nasdaq rose 8.2% from its 20 November low but still fell 3.8% in November.",
+        "Anthropic listed on 19 November and rose 17% from the offer price on day one, in the largest IPO on record, then slipped the next day with the wider market.",
+        "Core inflation was 3.3% year on year. Markets priced a 0.25-point hike on 9 December at 95.9%. Over the two weeks the S&P 500 was down 1.0%, the Nasdaq 0.1%, the Dow 1.5% and the Hang Seng 3.6%.",
+        "After Beijing said on 27 November that it would strengthen the \"national team\", the Hang Seng rose 2.1% that day, but it was still down over the two weeks. Figures use completed closes on 30 November 2026, cut off on the morning of 1 December, Hong Kong time."
+      ]
+    },
+    {
       "id": "2026-11-17",
       "date": "2026-11-17",
       "dataAsOf": "2026-11-16",
