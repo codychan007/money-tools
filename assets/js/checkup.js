@@ -60,10 +60,10 @@ function render() {
     const lines = g.mode === 'time'
       ? row(t('目標', 'Goal'), money(g.target), t(`已有 ${money(g.savings)}，每月 ${money(g.monthly)}`, `Have ${money(g.savings)}, ${money(g.monthly)} a month`)) +
         row(t('幾時達標', 'Time to goal'), g.months != null ? ym(g.months) : t('50 年內未達到', 'Over 50 years'), t(`假設年回報 ${pct(g.rate)}`, `Assumed return ${pct(g.rate)}`)) +
-        (g.gap ? row(t('遲 5 年先開始', 'Starting 5 years later'), t(`少約 ${money(g.gap)}`, `About ${money(g.gap)} less`)) : '')
+        (g.gap ? row(t(`遲 ${g.delayYears || 5} 年先開始`, `Starting ${g.delayYears || 5} years later`), t(`少約 ${money(g.gap)}`, `About ${money(g.gap)} less`)) : '')
       : row(t('目標', 'Goal'), money(g.target), t(`${g.years} 年內`, `Within ${g.years} years`)) +
         row(t('每月要投入', 'Needed each month'), money(g.monthlyNeeded), t(`假設年回報 ${pct(g.rate)}`, `Assumed return ${pct(g.rate)}`)) +
-        (g.extra ? row(t('遲 5 年先開始', 'Starting 5 years later'), t(`每月多 ${money(g.extra)}`, `${money(g.extra)} more a month`)) : '');
+        (g.extra ? row(t(`遲 ${g.delayYears || 5} 年先開始`, `Starting ${g.delayYears || 5} years later`), t(`每月多 ${money(g.extra)}`, `${money(g.extra)} more a month`)) : '');
     out.push(`<section class="card"><h2>${t('3. 目標計算', '3. Goal planner')}</h2>${lines}</section>`);
   }
 
