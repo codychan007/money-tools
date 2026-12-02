@@ -717,3 +717,5 @@ table.data .m-only { display: none; }
 .unlock-cheer { margin-top: 8px; font-size: 16px; font-weight: 700; color: var(--ink); }
 /* 預約頁：揀咗面談就收埋 Google 日曆掣（.btn 自己有 display，要明寫） */
 .btn[hidden] { display: none; }
+/* 市場解讀：手機唔需要「全螢幕開啟 PDF」（同下載一樣），只留下載 */
+@media (max-width: 759px) { .pdf-open { display: none; } }

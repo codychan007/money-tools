@@ -84,6 +84,6 @@ async function renderPdf(url, box) {
     const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { draw(en.target); io.unobserve(en.target); } }), { rootMargin: '600px 0px' });
     holders.forEach(h => io.observe(h));
   } catch {
-    box.innerHTML = `<div class="card center">${t('未能喺網頁內顯示 PDF，請按上面「全螢幕開啟 PDF」睇。', "The PDF can't be shown here. Please use “Open the PDF” above.")}</div>`;
+    box.innerHTML = `<div class="card center">${t('未能喺網頁內顯示 PDF，請按上面嘅掣開啟或者下載 PDF。', "The PDF can't be shown here. Please use the button above to open or download it.")}</div>`;
   }
 }

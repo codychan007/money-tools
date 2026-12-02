@@ -696,7 +696,7 @@ def update_page(p, lang, older=None, newer=None):
       {hl_html}
       {note}
       <div class="grid cols-2">
-        <a class="btn block" href="{e(pdf)}" target="_blank" rel="noopener">{U['open']}</a>
+        <a class="btn block pdf-open" href="{e(pdf)}" target="_blank" rel="noopener">{U['open']}</a>
         <a class="btn secondary block" href="{e(pdf)}" download>{U['download']}</a>
       </div>
       <div id="pdf-pages" class="stack" data-pdf="{e(pdf)}"><div class="card center muted">{U['loading']}</div></div>

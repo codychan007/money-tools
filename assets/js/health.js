@@ -262,7 +262,14 @@ $('share-btn').addEventListener('click', () => {
       ctx.beginPath(); keys.forEach((k, i) => { const [x, y] = pt(i, Math.max(0.03, r.dims[k] / 100)); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.closePath();
       ctx.fillStyle = 'rgba(181,54,31,.18)'; ctx.fill(); ctx.strokeStyle = C.shu; ctx.lineWidth = 5; ctx.stroke();
       ctx.font = `600 30px ${FONT}`; ctx.fillStyle = C.ink; ctx.textAlign = 'center';
-      keys.forEach((k, i) => { const [x, y] = pt(i, 1.3); ctx.fillText(DIM_LABELS[k], x, y + 10); });
+      // 標籤：左右兩邊靠外對齊（唔好居中），頂部向上、底部向下，免得壓住五角形
+      keys.forEach((k, i) => {
+        const a = -Math.PI / 2 + i * 2 * Math.PI / N, dx = Math.cos(a), dy = Math.sin(a);
+        const [x, y] = pt(i, 1.12);
+        ctx.textAlign = Math.abs(dx) < 0.35 ? 'center' : dx > 0 ? 'left' : 'right';
+        ctx.fillText(DIM_LABELS[k], x + dx * 6, y + (dy < -0.5 ? -8 : dy > 0.5 ? 34 : 11));
+      });
+      ctx.textAlign = 'center';
       // 分項
       let y = cy + R + 100;
       ctx.font = `600 32px ${FONT}`;
