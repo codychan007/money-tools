@@ -38,6 +38,11 @@ function render() {
   if (j.health) {
     const h = j.health;
     const dims = Object.entries(h.dims || {}).sort((a, b) => a[1] - b[1]);
+    if (h.persona) {
+      const P = persona(h.persona);
+      out.push(`<section class="persona-card" style="--p-color:${P.color}">${mascotSvg(P.mood, { size: 72 })}
+        <div><div class="p-kicker">${t('你嘅理財性格', 'Your money type')}</div><h2>${esc(P.name)}</h2><p>${esc(P.desc)}</p></div></section>`);
+    }
     out.push(`<section class="card"><h2>${t('1. 理財健康', '1. Money health')}</h2>
       ${row(t('總分', 'Overall score'), `${h.total} / 100`, GRADE[h.tone] || '')}
       ${dims.length ? row(t('最弱嘅範疇', 'Weakest area'), esc(DIM[dims[0][0]] || ''), t(`${Math.round(dims[0][1])} 分`, `${Math.round(dims[0][1])} points`)) : ''}

@@ -32,6 +32,7 @@
     </section>
 
     <section id="result" class="stack hidden">
+      <div id="persona"></div>
       <div class="card">
         <div class="center" style="padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--line)">
           <p class="muted mt0">你嘅理財健康分數</p>
@@ -56,6 +57,18 @@
         <div class="share-preview" id="share-preview"></div>
         <button class="btn secondary block" id="restart" style="margin-top:10px">重新做一次</button>
       </div>
+      <details class="card flat" id="persona-how"><summary style="cursor:pointer;font-weight:700">理財性格點樣分類？</summary>
+        <p style="margin-top:10px">由上至下逐條睇，符合第一條就係嗰類：</p>
+        <ol class="tips">
+          <li><b>卡數纏身型：</b>經常有卡數碌落去，或者每月還款佔到手人工超過 25%</li>
+          <li><b>穩陣全能型：</b>理財健康總分 80 或以上</li>
+          <li><b>月光族型：</b>儲蓄率少過 10%</li>
+          <li><b>保障先行型：</b>有自己嘅醫療保障加危疾或人壽保障，但備用金少過 3 個月開支</li>
+          <li><b>松鼠儲錢型：</b>儲蓄率 20% 或以上，而且備用金有 3 個月開支或以上</li>
+          <li><b>起步中型：</b>其他情況</li>
+        </ol>
+        <p class="muted" style="font-size:13px;margin:0">只係按你答嘅 10 條題做一般分類，唔涉及任何產品。</p>
+      </details>
       <div id="next-step"></div>
     </section>
 

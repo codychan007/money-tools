@@ -1,3 +1,5 @@
+import { mascotSvg, say, drawMascot } from './mascot.js';
+import { personaKey, persona } from './persona.js';
 import { mountLayout, money, readNum, moneyInput, loadJSON, esc } from './layout.js';
 import { healthScores, healthGrade, takeHome } from './finance.js';
 import { buildCard, shareCanvas } from './sharecard.js';
@@ -43,6 +45,48 @@ const PLACEHOLDER = {
   debt: t('冇就填 0', '0 if none'), saving: t('例如 3,000', 'e.g. 3,000'),
 };
 let idx = 0;
+
+// ---------- 即時反應：答完一題，下一題上面由小角色講一句 ----------
+function reaction(key) {
+  const a = answers, pct = v => `${Math.round(v * 100)}%`;
+  const out = (a.expenses || 0) + (a.debt || 0);
+  switch (key) {
+    case 'gross': return a.income > 0 ? ['ok', t(`扣強積金後，你每月到手大約 ${money(a.income)}。`, `After MPF, you take home about ${money(a.income)} a month.`)] : null;
+    case 'expenses': {
+      if (!(a.income > 0)) return null;
+      const r = (a.expenses || 0) / a.income;
+      return [r <= 0.6 ? 'happy' : r <= 0.85 ? 'ok' : 'worried',
+        t(`生活開支大約佔你到手人工 ${pct(r)}。`, `Living costs take about ${pct(r)} of your take-home pay.`)];
+    }
+    case 'cash': {
+      if (!(out > 0)) return null;
+      const m = (a.cash || 0) / out;
+      return [m >= 3 ? 'happy' : m >= 1 ? 'ok' : 'worried',
+        t(`你嘅存款大約夠 ${m.toFixed(1)} 個月開支，一般建議係 3 至 6 個月。`, `Your savings cover about ${m.toFixed(1)} months of spending. A common guideline is 3 to 6 months.`)];
+    }
+    case 'debt': {
+      if (!(a.debt > 0)) return ['happy', t('冇債要還，正！', 'No debts to repay. Nice!')];
+      if (!(a.income > 0)) return null;
+      const r = a.debt / a.income;
+      return [r > 0.25 ? 'worried' : 'ok', t(`每月還款大約佔你到手人工 ${pct(r)}。`, `Repayments take about ${pct(r)} of your take-home pay.`)];
+    }
+    case 'revolving': return a.revolving === 'no' ? ['happy', t('每月全數還清卡數，好習慣！', 'Paying your card in full every month is a great habit!')]
+      : a.revolving === 'sometimes' ? ['ok', t('間中碌卡數都要小心，卡數利息通常好高。', 'Even now and then, card interest is usually very high.')]
+        : ['worried', t('卡數利息通常好高，越遲還越難還，記住呢點。', 'Card interest is usually very high and harder to clear the longer it runs.')];
+    case 'saving': {
+      if (!(a.income > 0)) return null;
+      const r = (a.saving || 0) / a.income;
+      return [r >= 0.2 ? 'happy' : r >= 0.1 ? 'ok' : 'worried', t(`你嘅儲蓄率大約 ${pct(r)}，一般建議係 20%。`, `You save about ${pct(r)} of your pay. A common guideline is 20%.`)];
+    }
+    default: return null;
+  }
+}
+function showReaction(key) {
+  let box = $('q-react');
+  if (!box) { box = document.createElement('div'); box.id = 'q-react'; box.setAttribute('aria-live', 'polite'); $('q-title').before(box); }
+  const r = key ? reaction(key) : null;
+  box.innerHTML = r ? say(r[0], esc(r[1]), { size: 44, cls: 'pop' }) : '';
+}
 
 function renderQ() {
   const q = QUESTIONS[idx];
@@ -103,12 +147,12 @@ function next() {
     $('q-input')?.focus();
     return;
   }
-  if (idx < QUESTIONS.length - 1) { idx++; renderQ(); } else showResult();
+  if (idx < QUESTIONS.length - 1) { const k = QUESTIONS[idx].key; idx++; renderQ(); showReaction(k); } else showResult();
 }
 $('next').addEventListener('click', next);
 // 撳「上一題／下一題」時唔好搶走輸入框焦點，鍵盤可以一直留住
 ['next', 'prev'].forEach(id => $(id).addEventListener('pointerdown', e => { if (document.activeElement?.id === 'q-input') e.preventDefault(); }));
-$('prev').addEventListener('click', () => { if (idx > 0) { idx--; renderQ(); } });
+$('prev').addEventListener('click', () => { if (idx > 0) { idx--; renderQ(); showReaction(null); } });
 $('restart').addEventListener('click', () => {
   idx = 0; $('result').classList.add('hidden'); $('quiz').classList.remove('hidden'); hideBottomCta(false); renderQ();
   $('quiz').scrollIntoView({ behavior: 'smooth' });
@@ -207,6 +251,17 @@ function showResult({ restore = false } = {}) {
   $('quiz').classList.add('hidden');
   $('result').classList.remove('hidden');
   $('total').textContent = `${r.total} / 100`;
+  $('total').className = `big-result grade-${g.tone}`;
+  const pk = personaKey(r, answers), P = persona(pk);
+  lastResult.persona = P;
+  const pBox = $('persona');
+  if (pBox) pBox.innerHTML = `<section class="persona-card" style="--p-color:${P.color}">
+      ${mascotSvg(P.mood, { size: 84 })}
+      <div><div class="p-kicker">${esc(t('你嘅理財性格', 'Your money type'))}</div>
+      <h2>${esc(P.name)}</h2><p>${esc(P.desc)}</p>
+      <p class="p-next"><b>${esc(t('下一步：', 'Next: '))}</b>${esc(P.next)}</p>
+      <p class="muted p-how"><a href="#persona-how" id="persona-how-link">${esc(t('點樣分類？', 'How is this decided?'))}</a></p></div>
+    </section>`;
   $('grade').textContent = label;
   $('bars').innerHTML = Object.entries(r.dims).map(([k, v]) => {
     const width = Math.max(0, Math.min(100, Number(v) || 0));
@@ -218,7 +273,7 @@ function showResult({ restore = false } = {}) {
     total: r.total, tone: g.tone, dims: r.dims, saveRate: r.saveRate, efMonths: r.efMonths,
     income: answers.income || 0, expenses: answers.expenses || 0, cash: answers.cash || 0, saving: answers.saving || 0,
     weakest: tips[0]?.k, weakestTip: tipsIn('zh', r, answers)[0]?.text, weakestTipEn: tipsIn('en', r, answers)[0]?.text,
-    gross: answers.gross || 0,
+    gross: answers.gross || 0, persona: pk,
     answers: { ...answers },   // 入返嚟可以直接顯示返結果；撳「重新做一次」會用返呢啲答案預先填好
   };
   saveStep('health', saved);
@@ -249,9 +304,11 @@ $('share-btn').addEventListener('click', () => {
   if (!lastResult) return;
   const { r, label } = lastResult;
   const cv = buildCard({
-    kicker: t('理財健康檢查', 'Money health check'), title: t('我嘅理財健康分數係……', 'My money health score is…'),
+    kicker: t('理財健康檢查', 'Money health check'),
+    title: lastResult.persona ? t(`我係「${lastResult.persona.name}」`, `I'm a "${lastResult.persona.name}"`) : t('我嘅理財健康分數係……', 'My money health score is…'),
     big: `${r.total}`, bigSub: t(`滿分 100・${label}`, `out of 100 · ${label}`),
     draw(ctx, box, { C, FONT }) {
+      if (lastResult.persona) drawMascot(ctx, box.x + box.w - 120, box.y - 300, 9, lastResult.persona.mood);
       // 雷達圖
       const keys = Object.keys(r.dims), N = keys.length;
       // 雷達圖同下面 5 條分項要全部收喺白卡入面（白卡底 ≈ box.y + 710），唔好壓到頁尾
@@ -284,6 +341,14 @@ $('share-btn').addEventListener('click', () => {
     },
   });
   shareCanvas(cv, 'my-money-health.png', $('share-preview'));
+});
+
+// 「點樣分類？」：打開理財性格分類說明
+document.addEventListener('click', e => {
+  if (!e.target.closest('#persona-how-link')) return;
+  const d = document.getElementById('persona-how');
+  if (!d) return;
+  e.preventDefault(); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
 // 「點樣評分？」：打開常見問題第一條（理財健康分數係點計），再捲過去

@@ -25,6 +25,14 @@
   --radius-sm: 6px;
   --shadow:    3px 3px 0 rgba(35, 31, 28, .08);
   --tap:       48px;
+  /* 理財性格同分數等級嘅顏色（2026-12：網站加多啲顏色） */
+  --persona-debt:      #C2462B;
+  --persona-allround:  #3F7A4A;
+  --persona-moonlight: #D9822B;
+  --persona-shield:    #3D6FA8;
+  --persona-squirrel:  #8A5A2B;
+  --persona-starter:   #7A5AA6;
+  --grade-good: #3F7A4A; --grade-ok: #B98327; --grade-warn: #D9822B; --grade-bad: #C2462B;
   --font: "Latin Quotes", "Noto Sans HK", -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
   --serif: "Latin Quotes Serif", "Noto Serif HK", "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
   --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -719,3 +727,44 @@ table.data .m-only { display: none; }
 .btn[hidden] { display: none; }
 /* 市場解讀：手機唔需要「全螢幕開啟 PDF」（同下載一樣），只留下載 */
 @media (max-width: 759px) { .pdf-open { display: none; } }
+
+/* ---------- 8-bit 小角色（assets/js/mascot.js） ---------- */
+.mascot { image-rendering: pixelated; flex-shrink: 0; }
+.mascot-say { display: flex; gap: 10px; align-items: flex-end; margin: 0 0 12px; }
+.mascot-say .say { position: relative; background: #fff; border: 2px solid var(--ink); border-radius: 10px; padding: 8px 12px; font-size: 15px; line-height: 1.55; box-shadow: 3px 3px 0 rgba(35, 31, 28, .12); }
+.mascot-say .say::before { content: ""; position: absolute; left: -9px; bottom: 12px; border: 8px solid transparent; border-right-color: var(--ink); border-left: 0; }
+.mascot-say .say::after { content: ""; position: absolute; left: -6px; bottom: 13px; border: 7px solid transparent; border-right-color: #fff; border-left: 0; }
+.mascot-say.pop .say { animation: say-pop .25s ease-out; }
+@keyframes say-pop { from { transform: scale(.92); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .mascot-say.pop .say { animation: none; } }
+#q-react:empty { display: none; }
+
+/* 首頁 10 秒小問題 */
+.mini-quiz { margin: 18px 0 4px; background: var(--card); border: 2px solid var(--ink); border-radius: var(--radius); padding: 14px 16px; box-shadow: 4px 4px 0 rgba(61, 111, 168, .25); }
+.mini-quiz .mq-kicker { font-size: 13px; font-weight: 700; color: var(--persona-shield); letter-spacing: .06em; }
+.mini-quiz h2 { font-size: 1.1rem; margin: 4px 0 10px; }
+.mini-quiz input[type=range] { width: 100%; accent-color: var(--persona-shield); }
+.mini-quiz .mq-val { font-family: var(--serif); font-size: 1.6rem; font-weight: 700; color: var(--persona-shield); }
+.mini-quiz .mq-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 6px; }
+.mini-quiz .mq-answer { margin-top: 12px; }
+.mini-quiz .mq-answer .mascot-say { margin: 0; }
+
+/* 理財性格卡 */
+.persona-card { border: 2px solid var(--ink); border-radius: var(--radius); background: var(--card); padding: 16px; box-shadow: 5px 5px 0 var(--p-color, var(--shu)); display: flex; gap: 14px; align-items: center; }
+.persona-card .p-kicker { font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.persona-card h2 { margin: 2px 0 4px; color: var(--p-color, var(--shu)); font-size: 1.5rem; }
+.persona-card p { margin: 0 0 6px; color: var(--ink-2); font-size: 15px; }
+.persona-card .p-next { background: var(--paper); border-left: 4px solid var(--p-color, var(--shu)); padding: 6px 10px; border-radius: 4px; color: var(--ink); }
+.persona-card .p-how { font-size: 13px; }
+
+/* 分數按等級上色 */
+.big-result.grade-good { color: var(--grade-good); } .big-result.grade-ok { color: var(--grade-ok); }
+.big-result.grade-warn { color: var(--grade-warn); } .big-result.grade-bad { color: var(--grade-bad); }
+
+/* 「下一步」卡加角色 */
+.next-step .ns-head { display: flex; gap: 12px; align-items: center; }
+
+/* 小問題揭曉後，提一提主按鈕 */
+.btn.pulse { animation: btn-pulse 1.2s ease-in-out 2; }
+@keyframes btn-pulse { 50% { transform: translateY(-2px); box-shadow: 0 0 0 6px rgba(181, 54, 31, .22); } }
+@media (prefers-reduced-motion: reduce) { .btn.pulse { animation: none; } }
