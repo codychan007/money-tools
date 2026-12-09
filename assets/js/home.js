@@ -22,3 +22,4 @@ if (btn && n > 0) {
     if (note) note.textContent = t('3 步已經做晒。可以隨時返嚟睇總結，或者重新做一次。', "You've finished all 3 steps. Come back to the summary any time, or redo a step.");
   }
 }
+

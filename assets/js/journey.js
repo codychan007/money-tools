@@ -3,6 +3,7 @@
 // 結果只儲存喺訪客自己嘅瀏覽器（localStorage），唔會上傳；總結頁可以一鍵清除。
 // 瀏覽器唔俾儲存（私隱模式等）都照用得，只係唔會記住進度。
 // ============================================================
+import { mascotSvg } from './mascot.js';
 import { t, P } from './i18n.js';
 import { esc } from './esc.js';
 import { queueUnlock } from './unlock.js';
@@ -71,8 +72,9 @@ export function paintJourney(justDone) {
  */
 export function nextCard({ eyebrow, title, body, unlock, href, button }) {
   return `<section class="next-step">
+    <div class="ns-head">${mascotSvg('happy', { size: 52 })}<div>
     <div class="eyebrow">${esc(eyebrow)}</div>
-    <h2>${esc(title)}</h2>
+    <h2>${esc(title)}</h2></div></div>
     ${body ? `<p>${esc(body)}</p>` : ''}
     ${unlock ? `<div class="teaser-line">${esc(unlock)}</div>` : ''}
     <a class="btn shu lg block" href="${esc(href)}">${esc(button)}</a>
