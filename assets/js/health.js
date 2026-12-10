@@ -84,7 +84,8 @@ function reaction(key) {
 function showReaction(key) {
   let box = $('q-react');
   if (!box) { box = document.createElement('div'); box.id = 'q-react'; box.setAttribute('aria-live', 'polite'); $('q-title').before(box); }
-  const r = key ? reaction(key) : null;
+  // 第 1 題未有答案可以回應：小角色先打個招呼
+  const r = key ? reaction(key) : idx === 0 ? ['happy', t('你好！10 條問題，大約 2 分鐘。唔使好準，填個大約數就得。', 'Hi! 10 questions, about 2 minutes. No need to be exact, a rough figure is fine.')] : null;
   box.innerHTML = r ? say(r[0], esc(r[1]), { size: 44, cls: 'pop' }) : '';
 }
 
@@ -154,7 +155,7 @@ $('next').addEventListener('click', next);
 ['next', 'prev'].forEach(id => $(id).addEventListener('pointerdown', e => { if (document.activeElement?.id === 'q-input') e.preventDefault(); }));
 $('prev').addEventListener('click', () => { if (idx > 0) { idx--; renderQ(); showReaction(null); } });
 $('restart').addEventListener('click', () => {
-  idx = 0; $('result').classList.add('hidden'); $('quiz').classList.remove('hidden'); hideBottomCta(false); renderQ();
+  idx = 0; $('result').classList.add('hidden'); $('quiz').classList.remove('hidden'); hideBottomCta(false); renderQ(); showReaction(null);
   $('quiz').scrollIntoView({ behavior: 'smooth' });
 });
 
@@ -367,4 +368,4 @@ if (prev?.answers) {
   Object.assign(answers, prev.answers);
   idx = QUESTIONS.length - 1;
   showResult({ restore: true });
-} else renderQ();
+} else { renderQ(); showReaction(null); }
