@@ -1,6 +1,8 @@
 // 理財體檢總結：將 3 步嘅結果（只喺訪客瀏覽器）放埋一頁
 import { mountLayout, money, ym, esc } from './layout.js';
 import { t, P, EN } from './i18n.js';
+import { persona } from './persona.js';
+import { mascotSvg } from './mascot.js';
 import { buildCard, shareCanvas } from './sharecard.js';
 import { igUrl } from './config.js';
 import { readJourney, clearJourney, STEPS, stepName, stepUrl, doneCount, chatCard, hideBottomCta } from './journey.js';
@@ -39,9 +41,9 @@ function render() {
     const h = j.health;
     const dims = Object.entries(h.dims || {}).sort((a, b) => a[1] - b[1]);
     if (h.persona) {
-      const P = persona(h.persona);
-      out.push(`<section class="persona-card" style="--p-color:${P.color}">${mascotSvg(P.mood, { size: 72 })}
-        <div><div class="p-kicker">${t('你嘅理財性格', 'Your money type')}</div><h2>${esc(P.name)}</h2><p>${esc(P.desc)}</p></div></section>`);
+      const pz = persona(h.persona);
+      out.push(`<section class="persona-card" style="--p-color:${pz.color}">${mascotSvg(pz.mood, { size: 72 })}
+        <div><div class="p-kicker">${t('你嘅理財性格', 'Your money type')}</div><h2>${esc(pz.name)}</h2><p>${esc(pz.desc)}</p></div></section>`);
     }
     out.push(`<section class="card"><h2>${t('1. 理財健康', '1. Money health')}</h2>
       ${row(t('總分', 'Overall score'), `${h.total} / 100`, GRADE[h.tone] || '')}
