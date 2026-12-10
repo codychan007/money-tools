@@ -260,7 +260,7 @@ function showResult({ restore = false } = {}) {
       <div><div class="p-kicker">${esc(t('你嘅理財性格', 'Your money type'))}</div>
       <h2>${esc(P.name)}</h2><p>${esc(P.desc)}</p>
       <p class="p-next"><b>${esc(t('下一步：', 'Next: '))}</b>${esc(P.next)}</p>
-      <p class="muted p-how"><a href="#persona-how" id="persona-how-link">${esc(t('點樣分類？', 'How is this decided?'))}</a></p></div>
+      <p class="muted p-how"><a href="#faq" id="persona-how-link">${esc(t('點樣分類？', 'How is this decided?'))}</a></p></div>
     </section>`;
   $('grade').textContent = label;
   $('bars').innerHTML = Object.entries(r.dims).map(([k, v]) => {
@@ -346,7 +346,8 @@ $('share-btn').addEventListener('click', () => {
 // 「點樣分類？」：打開理財性格分類說明
 document.addEventListener('click', e => {
   if (!e.target.closest('#persona-how-link')) return;
-  const d = document.getElementById('persona-how');
+  // 常見問題第 2 條：理財性格點樣分類
+  const d = document.querySelectorAll('details.faq')[1];
   if (!d) return;
   e.preventDefault(); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
