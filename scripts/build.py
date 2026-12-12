@@ -623,8 +623,9 @@ def posts_list(published, lang, show=6):
             + f'<span class="go">{UPD[lang]["read"]}</span></a>')
     rest = published[1:]
     seen, more = rest[:show - 1], rest[show - 1:]
-    # 大事快訊卡：新過最新一期就放最頂，其餘放喺最新一期下面
-    flashes = market_cards.load_flash()
+    # 大事快訊卡：新過最新一期就放最頂；下一期出咗落最新一期下面；再下一期出咗就唔再顯示（大約 2 至 4 星期）
+    last = published[1]["date"] if len(published) > 1 else ""
+    flashes = [f for f in market_cards.load_flash() if f["date"] > last]
     html = "".join(market_cards.render_flash(f, lang) for f in flashes if f["date"] > top["date"]) + head
     html += "".join(market_cards.render_flash(f, lang) for f in flashes if f["date"] <= top["date"])
     if seen:
