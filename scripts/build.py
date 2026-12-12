@@ -39,9 +39,11 @@ IG_URL = f"https://www.instagram.com/{IG}/"
 # 兩種語言嘅網站設定
 SITE = {
     "zh": {"prefix": "", "html": "zh-HK", "locale": "zh_HK", "brand": "香港地一站式理財資訊通", "short": "理財資訊通",
-           "switch": "EN", "switch_label": "English version", "menu": "開啟選單", "job": "保險理財顧問"},
+           "switch": "EN", "switch_label": "English version", "menu": "開啟選單", "job": "保險理財顧問",
+           "role_full": "・保險理財顧問", "role_short": "Cody・保險理財顧問"},
     "en": {"prefix": "/en", "html": "en", "locale": "en_HK", "brand": "HK Money Compass", "short": "HK Money Compass",
-           "switch": "中文", "switch_label": "中文版", "menu": "Open menu", "job": "Insurance and financial planning consultant"},
+           "switch": "中文", "switch_label": "中文版", "menu": "Open menu", "job": "Insurance and financial planning consultant",
+           "role_full": " · Insurance and financial planning", "role_short": "Insurance consultant"},
 }
 BRAND = SITE["zh"]["brand"]
 
@@ -205,7 +207,7 @@ def header(path):
     <div class="bar">
       <a class="brand" href="{url_for('/', lang)}">
         {seal("理", "sm brand-mark")}
-        <span>{e(S["short"])}<br><small>{BYLINE}</small></span>
+        <span>{e(S["short"])}<br><small><span class="by-full">{BYLINE}<span class="by-role">{e(S["role_full"])}</span></span><span class="by-short">{e(S["role_short"])}</span></small></span>
       </a>
       <nav class="nav" id="site-nav">{links}</nav>
       <div class="head-tools">
