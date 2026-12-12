@@ -806,3 +806,21 @@ ul.mc-bars b { text-align: right; font-variant-numeric: tabular-nums; }
 .home-helper .say { font-size: 16px; color: var(--ink); }
 .home-helper .say::before { bottom: calc(50% - 8px); } .home-helper .say::after { bottom: calc(50% - 7px); }
 .home-helper + .hero-actions { margin-top: 14px; }
+
+/* 大事快訊卡：列表頁一條細 banner，撳開先見到成張圖卡 */
+.flash { border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; background: var(--card); box-shadow: 4px 4px 0 rgba(181, 54, 31, .28); }
+.flash > summary { display: grid; grid-template-columns: 112px 1fr; align-items: stretch; cursor: pointer; list-style: none; }
+.flash > summary::-webkit-details-marker { display: none; }
+.flash-art { display: flex; align-items: center; background: #F6E2D6; border-right: 2px solid var(--ink); }
+.flash-art svg { width: 100%; height: auto; display: block; }
+.flash-txt { display: grid; gap: 2px; padding: 12px 14px; }
+.flash-txt small { color: var(--shu); font-weight: 700; font-size: 13px; }
+.flash-txt b { font-family: var(--serif); font-size: 1.15rem; line-height: 1.35; }
+.flash-txt em { font-style: normal; font-size: 14px; color: var(--ink-2); }
+.flash .flash-close, .flash[open] .flash-open { display: none; } .flash[open] .flash-close { display: inline; }
+.flash .market-cards { display: block; }
+.flash .mc { border: 0; border-top: 2px solid var(--ink); border-radius: 0; box-shadow: none; }
+.flash .mc-art, .flash .mc h2 { display: none; }
+@media (min-width: 760px) { .flash > summary { grid-template-columns: 190px 1fr; } .flash-txt { align-content: center; } }
+.flash-link { display: block; margin: -4px 0 4px; padding: 10px 14px; border-radius: 8px; background: #F6E2D6; color: var(--shu-dark); font-weight: 700; text-decoration: none; }
+.flash .mc-body { display: flex; flex-direction: column; } .flash .mc-body .mc-note { order: 2; margin-top: 12px; } .flash .mc-body .mascot-say { margin-bottom: 0; }

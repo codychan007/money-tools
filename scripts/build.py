@@ -623,7 +623,10 @@ def posts_list(published, lang, show=6):
             + f'<span class="go">{UPD[lang]["read"]}</span></a>')
     rest = published[1:]
     seen, more = rest[:show - 1], rest[show - 1:]
-    html = head
+    # 大事快訊卡：新過最新一期就放最頂，其餘放喺最新一期下面
+    flashes = market_cards.load_flash()
+    html = "".join(market_cards.render_flash(f, lang) for f in flashes if f["date"] > top["date"]) + head
+    html += "".join(market_cards.render_flash(f, lang) for f in flashes if f["date"] <= top["date"])
     if seen:
         html += f'<section class="card">{month_groups(seen, lang)}'
         if more:
@@ -658,6 +661,12 @@ def update_page(p, lang, older=None, newer=None):
     S = SITE[lang]
     hl = "".join(f"<li>{e(h)}</li>" for h in (L(p, "highlights", lang) or []))
     hl_html = f'<section class="card"><h2>{U["highlights"]}</h2><ul class="tips">{hl}</ul></section>' if hl else ""
+    # 最新一期出咗之後有大事快訊：頂部加一行帶去列表頁嗰張卡
+    flash = [f for f in market_cards.load_flash() if f["date"] > p["date"]] if not newer else []
+    news = ""
+    if flash:
+        news = (f'<a class="flash-link" href="{url_for("/updates/", lang)}#flash-{flash[0]["date"]}">'
+                f'{"呢期出咗之後有新消息：" if lang == "zh" else "Since this issue: "}{e(flash[0]["card"]["title"][lang])} →</a>')
     cards = market_cards.load(p["id"])   # 冇圖卡資料檔嘅舊期照舊顯示重點同 PDF
     draft = p.get("status") != "published"
     banner = f'<div class="sample-banner">{U["draft"]}</div>' if draft else ""
@@ -710,6 +719,7 @@ def update_page(p, lang, older=None, newer=None):
     <article class="stack">
       <div><span class="badge">{e(p['date'])}</span> <span class="muted" style="font-size:13px">{period}{U['asof'].format(d=e(p.get('dataAsOf', p['date'])))}</span></div>
       <h1>{e(title)}</h1>
+      {news}
       {body}
     </article>
     {nav}

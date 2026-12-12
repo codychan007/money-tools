@@ -118,6 +118,12 @@ def art_bank():
     return ground() + b + helper("ok", 28, 8)
 
 
+def art_bankup():
+    up = [(x - 1.5, y, w, h, GOLD) for x, y, w, h, _ in arrow(True, 40, 6)]
+    b = [(1 + i, 7 - i * .5, 20 - i * 2, .6, STEEL) for i in range(10)] + [(0, 7.5, 22, 2, STEEL), (0, 19, 22, 3, STEEL)]
+    return ground() + b + [(2 + i * 5, 9.5, 3, 9.5, "#CBBFA8") for i in range(4)] + helper("ok", 23, 8) + up
+
+
 def barrel(x=4, y=4, h=18):
     k = h / 18
     return [(x + 1, y, 14, h, NAVY)] + [(x, y + t * k, 16, 1.5 * k, INK) for t in (0, 6, 12)] + sprite(["..Y..", ".YYY.", "YYYYY", "YYYYY"], x + 5.5, y + 1.8)
@@ -158,7 +164,7 @@ def art_seesaw():
 
 
 ART = {"coaster": art_coaster, "candles": art_candles, "chip": art_chip, "chipdown": art_chipdown, "lift": art_lift,
-       "up": art_up, "down": art_down, "bank": art_bank, "oil": art_oil, "oilup": art_oilup, "oildown": art_oildown,
+       "up": art_up, "down": art_down, "bank": art_bank, "bankup": art_bankup, "oil": art_oil, "oilup": art_oilup, "oildown": art_oildown,
        "split": art_split, "vote": art_vote, "seesaw": art_seesaw}
 
 WEATHER = {
@@ -177,10 +183,10 @@ def svg(rects, w, h, cls="", top=0):
 
 
 # ---------------- 檢查 ----------------
-LIMIT = {"title": (16, 48), "text": (60, 170), "note": (50, 150), "you": (45, 130), "label": (12, 30), "date": (10, 12), "item": (26, 60), "weather": (32, 95)}
+LIMIT = {"title": (16, 48), "text": (66, 170), "note": (50, 150), "you": (45, 130), "label": (12, 30), "date": (10, 12), "item": (26, 60), "weather": (32, 95)}
 
 
-def check(d):
+def check(d, single=False):
     """回傳錯誤清單；字數上限係特登定低，費事又變返成版字"""
     err = []
 
@@ -194,7 +200,7 @@ def check(d):
             err.append(f"{where}.en：有中文字")
 
     cards = d.get("cards") or []
-    if not 4 <= len(cards) <= 7:
+    if not single and not 4 <= len(cards) <= 7:
         err.append("cards 要有 4 至 7 張")
     for n, c in enumerate(cards, 1):
         w, kind = f"第 {n} 張", c.get("type")
@@ -282,9 +288,34 @@ def render(d, lang):
     return f'<div class="market-cards">{"".join(out)}</div>'
 
 
+# ---------------- 大事快訊卡 ----------------
+# content/updates/<日期>.flash.json：一張 story 卡。新過最新一期快訊就放列表最頂；下一期出咗就按日期落返列表
+def load_flash():
+    out = []
+    for f in sorted(DIR.glob("*.flash.json"), reverse=True):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        err = check({"cards": [d.get("card") or {}]}, single=True)
+        if d.get("date") != f.name.removesuffix(".flash.json"):
+            err.append("date 要同檔名一樣")
+        if err:
+            raise SystemExit(f"❌ 大事快訊卡有問題：{f.name}\n  - " + "\n  - ".join(err))
+        out.append(d)
+    return out
+
+
+def render_flash(d, lang):
+    c, zh = d["card"], lang == "zh"
+    card = re.sub(r'<span class="mc-n">.*?</span>', "", render({"cards": [c]}, lang))
+    y, m, day = d["date"].split("-")
+    when = f"{int(m)} 月 {int(day)} 日" if zh else f"{int(day)} {['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][int(m) - 1]}"
+    return (f'<details class="flash" id="flash-{d["date"]}"><summary><span class="flash-art">{svg(ART[c["art"]](), 48, 30, top=-6)}</span>'
+            f'<span class="flash-txt"><small>{"大事快訊" if zh else "News flash"} · {when}</small><b>{html.escape(c["title"][lang])}</b>'
+            f'<em class="flash-open">{"對你有咩影響？撳開睇 ↓" if zh else "What it means for you ↓"}</em><em class="flash-close">{"收埋 ↑" if zh else "Close ↑"}</em></span></summary>{card}</details>')
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     files = sorted(DIR.glob("*.cards.json"))
     for f in files:
         load(f.name.removesuffix(".cards.json"))
-    print(f"✅ 市場快訊圖卡正常：{len(files)} 期")
+    print(f"✅ 市場快訊圖卡正常：{len(files)} 期，大事快訊 {len(load_flash())} 張")
