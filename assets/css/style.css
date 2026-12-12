@@ -754,3 +754,48 @@ table.data .m-only { display: none; }
 /* 「下一步」卡加角色 */
 .next-step .ns-head { display: flex; gap: 12px; align-items: center; }
 
+
+/* ---------- 雙週市場快訊圖卡（scripts/market_cards.py）：綠升紅跌 ---------- */
+.market-cards { display: grid; gap: 16px; }
+.mc { position: relative; background: var(--card); border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; box-shadow: 4px 4px 0 rgba(35, 31, 28, .14); }
+.mc-n { position: absolute; top: 10px; right: 12px; z-index: 1; font-size: 13px; font-weight: 700; color: var(--ink-2); background: var(--card); border-radius: 999px; padding: 1px 9px; }
+.mc-art { background: #DCE7EC; border-bottom: 2px solid var(--ink); }
+.mc-cover .mc-art { background: #F6E2D6; }
+.mc-art svg { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; }
+.mc-body { padding: 18px 18px 20px; }
+.mc h2 { font-size: 1.55rem; line-height: 1.3; margin: 0 0 12px; }
+.mc-bars h2, .mc-next h2 { padding-right: 52px; }
+.mc p { font-size: 18px; line-height: 1.55; margin: 0 0 14px; }
+.mc .mc-note { font-size: 14px; color: var(--ink-2); margin: 12px 0 0; }
+.mc-body > :last-child { margin-bottom: 0; }
+.mc-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.mc-stats > div { background: var(--paper); border-radius: 8px; padding: 10px 12px; }
+.mc-stats b { display: block; font-size: 1.75rem; line-height: 1.2; white-space: nowrap; }
+.mc-stats span { font-size: 14px; color: var(--ink-2); }
+.mc .up b { color: var(--grade-good); } .mc .down b { color: var(--grade-bad); }
+ul.mc-bars, .mc-dates { list-style: none; padding: 0; margin: 0; }
+ul.mc-bars li { display: grid; grid-template-columns: 7.4em 1fr 3.6em; gap: 8px; align-items: center; padding: 7px 0; font-size: 16px; }
+ul.mc-bars i { position: relative; height: 18px; background: linear-gradient(var(--ink-3), var(--ink-3)) center / 2px 100% no-repeat; }
+ul.mc-bars u { position: absolute; top: 2px; bottom: 2px; min-width: 2px; }
+ul.mc-bars .up u { left: 50%; background: var(--grade-good); } ul.mc-bars .down u { right: 50%; background: var(--grade-bad); }
+ul.mc-bars span { color: var(--ink); }
+ul.mc-bars b { text-align: right; font-variant-numeric: tabular-nums; }
+.mc-dates li { display: grid; grid-template-columns: 5.2em 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 17px; line-height: 1.45; }
+.mc-dates b { color: var(--shu); }
+.mc-weather { display: grid; gap: 10px; margin: 16px 0 0; }
+.mc-weather > div { display: grid; grid-template-columns: 52px 3em 1fr; gap: 10px; align-items: center; font-size: 16px; line-height: 1.45; }
+.mc-weather svg { width: 52px; height: auto; }
+.mc-next .mascot-say { margin-top: 16px; }
+.mc .mascot-say .say { font-size: 16px; flex: 1; }
+.mc-face { width: 56px; height: 56px; }
+.mc .mascot-say .say b { color: var(--shu); }
+:lang(en) .mc-weather > div { grid-template-columns: 52px 4em 1fr; }
+@media (min-width: 760px) {
+  .market-cards { grid-template-columns: 1fr 1fr; align-items: start; }
+  .mc-cover, .mc-next { grid-column: 1 / -1; }
+  .mc-cover { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
+  .mc-cover .mc-art { border-bottom: 0; border-right: 2px solid var(--ink); display: flex; align-items: center; }
+  .mc-cover .mc-body { align-self: center; padding-top: 34px; }
+}
+.full-text > summary { cursor: pointer; font-weight: 700; padding: 14px 16px; border: 1.5px solid var(--ink); border-radius: var(--radius); background: var(--card); }
+.full-text[open] > summary { margin-bottom: 16px; }

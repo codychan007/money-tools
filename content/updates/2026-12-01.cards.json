@@ -1,0 +1,74 @@
+{
+  "cards": [
+    {
+      "type": "cover", "art": "coaster",
+      "title": { "zh": "科技股坐咗轉過山車", "en": "Tech stocks took a rollercoaster ride" },
+      "text": { "zh": "11 月 17 日至 30 日：先急跌，後反彈。", "en": "17–30 November: a sharp fall, then a rebound." },
+      "stats": [
+        { "value": "-5.3%", "dir": "down", "label": { "zh": "納指 11/20 單日", "en": "Nasdaq on 20 Nov" } },
+        { "value": "+8.2%", "dir": "up", "label": { "zh": "納指自該日低位", "en": "Nasdaq from that low" } }
+      ]
+    },
+    {
+      "type": "bars",
+      "title": { "zh": "兩週計，邊個升邊個跌？", "en": "Who rose, who fell?" },
+      "rows": [
+        { "name": { "zh": "上證綜指", "en": "Shanghai Composite" }, "pct": 2.0 },
+        { "name": { "zh": "日經 225", "en": "Nikkei 225" }, "pct": 0.7 },
+        { "name": { "zh": "納斯達克", "en": "Nasdaq" }, "pct": -0.1 },
+        { "name": { "zh": "標普 500", "en": "S&P 500" }, "pct": -1.0 },
+        { "name": { "zh": "道瓊斯", "en": "Dow Jones" }, "pct": -1.5 },
+        { "name": { "zh": "歐洲 Stoxx 600", "en": "Stoxx Europe 600" }, "pct": -2.8 },
+        { "name": { "zh": "恒生科技", "en": "Hang Seng Tech" }, "pct": -3.4 },
+        { "name": { "zh": "恒生指數", "en": "Hang Seng Index" }, "pct": -3.6 }
+      ],
+      "note": { "zh": "11 月 16 日收市對 11 月 30 日收市", "en": "Close on 16 November to close on 30 November" }
+    },
+    {
+      "type": "story", "art": "candles",
+      "title": { "zh": "科技股急跌再反彈", "en": "Tech sold off, then bounced" },
+      "stats": [
+        { "value": "-3.7%", "dir": "down", "label": { "zh": "標普 11/20 單日", "en": "S&P 500 on 20 Nov" } },
+        { "value": "-3.8%", "dir": "down", "label": { "zh": "納指 11 月全月", "en": "Nasdaq, all November" } }
+      ],
+      "text": { "zh": "標普同道指跌入「調整」，即係較近期高位跌超過 10%。", "en": "The S&P 500 and the Dow entered a correction: more than 10% below a recent high." },
+      "you": { "zh": "賬面可以大上大落，唔好被單日新聞牽住買賣。", "en": "Balances can swing a lot. Don't let one day's news drive your trades." }
+    },
+    {
+      "type": "story", "art": "chip",
+      "title": { "zh": "輝達業績勝預期", "en": "Nvidia beat forecasts" },
+      "stats": [
+        { "value": "+103%", "dir": "up", "label": { "zh": "季度收入按年", "en": "Quarterly revenue, YoY" } },
+        { "value": "約 +20%", "value_en": "≈ +20%", "dir": "up", "label": { "zh": "股價一週", "en": "Shares in one week" } }
+      ],
+      "text": { "zh": "創辦人黃仁勳 23 日復任，獨立調查仍會繼續。", "en": "Founder Jensen Huang was reinstated on the 23rd. The independent investigation continues." },
+      "you": { "zh": "龍頭公司嘅消息，會牽動港股科技情緒。", "en": "News from a market leader also moves sentiment in Hong Kong tech stocks." }
+    },
+    {
+      "type": "story", "art": "lift",
+      "title": { "zh": "北京出動「國家隊」", "en": "Beijing sends in the “national team”" },
+      "stats": [
+        { "value": "+2.1%", "dir": "up", "label": { "zh": "恒指 11/27 單日", "en": "Hang Seng on 27 Nov" } },
+        { "value": "-3.6%", "dir": "down", "label": { "zh": "恒指兩週計", "en": "Hang Seng, two weeks" } }
+      ],
+      "text": { "zh": "「國家隊」即係市況受壓時，入市托市嘅國家背景資金。", "en": "The “national team” is state-backed money that buys shares when markets are under pressure." },
+      "you": { "zh": "政策可以托住氣氛，唔好當成已經轉勢。", "en": "Policy can lift the mood. It doesn't mean the trend has turned." }
+    },
+    {
+      "type": "next",
+      "title": { "zh": "未來兩週留意咩？", "en": "What to watch next" },
+      "dates": [
+        { "date": { "zh": "12 月 4 日", "en": "4 Dec" }, "text": { "zh": "美國 11 月就業報告", "en": "US jobs report for November" } },
+        { "date": { "zh": "12 月 9 日", "en": "9 Dec" }, "text": { "zh": "聯儲局議息，加 0.25 厘機會 95.9%", "en": "Fed decision: 95.9% odds of a 0.25-point hike" } },
+        { "date": { "zh": "12 月 11 日", "en": "11 Dec" }, "text": { "zh": "美國暫時撥款到期", "en": "US stopgap funding expires" } }
+      ],
+      "weather": [
+        { "kind": "sunny", "text": { "zh": "就業唔再偏熱，只小幅加息，反彈延續", "en": "Jobs cool, only a small hike, and the rebound goes on" } },
+        { "kind": "cloudy", "text": { "zh": "股價跟消息上落，波動仍然高", "en": "Prices follow the headlines and stay volatile" } },
+        { "kind": "rainy", "text": { "zh": "加息大過預期，或者中東、關稅再升溫", "en": "A bigger hike than expected, or Middle East and tariff worries flare up" } }
+      ],
+      "note": { "zh": "以上係可能出現嘅情景，唔係預測，亦唔係保證。", "en": "These are possible scenarios, not forecasts or guarantees." },
+      "you": { "zh": "先搞好備用金同基本保障，唔好因為一單新聞就倉促入市。", "en": "Sort out your emergency fund and basic cover first. Don't rush in because of one headline." }
+    }
+  ]
+}

@@ -30,13 +30,13 @@ function pixels(mood) {
   const my = 6, mx = 5;
   if (mood === 'happy') {
     // 眼變彎：用膚色蓋住眼，再畫一條橫線
-    out.push([3, 4, 1, 1, COL.S], [9, 4, 1, 1, COL.S], [3, 4.4, 1, 0.4, INK], [9, 4.4, 1, 0.4, INK]);
+    out.push([4, 4, 1, 1, COL.S], [9, 4, 1, 1, COL.S], [4, 4.4, 1, 0.4, INK], [9, 4.4, 1, 0.4, INK]);
     out.push([mx, my, 4, 1, SHU], [mx + 1, my + 1, 2, 0.5, SHU], [2, 5, 1, 0.5, BLUSH], [11, 5, 1, 0.5, BLUSH]);
   } else if (mood === 'ok') {
     out.push([mx + 0.5, my + 0.25, 3, 0.5, INK]);
   } else {
     out.push([mx + 1, my, 2, 0.5, INK], [mx, my + 0.5, 1, 0.5, INK], [mx + 3, my + 0.5, 1, 0.5, INK]);
-    out.push([2.5, 3.2, 1.5, 0.4, INK], [8, 3.2, 1.5, 0.4, INK], [12, 2, 0.8, 1.6, SWEAT]);
+    out.push([3.5, 3.2, 1.5, 0.4, INK], [9, 3.2, 1.5, 0.4, INK], [12, 2, 0.8, 1.6, SWEAT]);
   }
   return out;
 }

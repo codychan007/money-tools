@@ -24,6 +24,8 @@ import re
 import shutil
 from pathlib import Path
 
+import market_cards
+
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 SITE_URL = (os.environ.get("SITE_URL") or "https://codychan813.pages.dev").rstrip("/")
@@ -562,12 +564,12 @@ UPD = {
     "zh": {"disclaimer": """<div class="disclaimer"><strong>重要提示：</strong>市場解讀只係一般資訊整理，反映撰寫時嘅公開資料，
   不構成任何投資建議，亦唔係買賣任何資產嘅推介。投資涉及風險，過往表現不代表將來。</div>""",
            "read": "閱讀全文 →", "seal": "讀", "back": "← 所有市場解讀", "draft": "草稿：未經審閱，請勿分享或公開。", "period": "回顧期 {p}｜",
-           "asof": "數據截至 {d}", "highlights": "本期重點", "open": "全螢幕開啟 PDF", "download": "下載 PDF", "loading": "PDF 載入中……",
+           "asof": "數據截至 {d}", "highlights": "本期重點", "open": "全螢幕開啟 PDF", "download": "下載 PDF", "full": "睇完整文字版（連資料來源）", "loading": "PDF 載入中……",
            "pdf_note": "", "empty": "第一篇市場解讀準備緊，遲啲再嚟睇。"},
     "en": {"disclaimer": """<div class="disclaimer"><strong>Important:</strong> Market notes are a general summary of public information at the time of writing.
   They are not investment advice or a recommendation to buy or sell any asset. Investment involves risk; past performance is not indicative of future results.</div>""",
            "read": "Read more →", "seal": "讀", "back": "← All market notes", "draft": "Draft: not yet reviewed. Please don't share.", "period": "Covering {p} | ",
-           "asof": "Data as of {d}", "highlights": "Key points", "open": "Open the PDF", "download": "Download the PDF", "loading": "Loading the PDF…",
+           "asof": "Data as of {d}", "highlights": "Key points", "open": "Open the PDF", "download": "Download the PDF", "full": "Read the full version (with sources)", "loading": "Loading the PDF…",
            "pdf_note": '<div class="lang-note">The full report (PDF) is written in Chinese. The key points above are in English.</div>',
            "empty": "The first market note is on its way. Check back soon."},
 }
@@ -654,6 +656,7 @@ def update_page(p, lang, older=None, newer=None):
     S = SITE[lang]
     hl = "".join(f"<li>{e(h)}</li>" for h in (L(p, "highlights", lang) or []))
     hl_html = f'<section class="card"><h2>{U["highlights"]}</h2><ul class="tips">{hl}</ul></section>' if hl else ""
+    cards = market_cards.load(p["id"])   # 冇圖卡資料檔嘅舊期照舊顯示重點同 PDF
     draft = p.get("status") != "published"
     banner = f'<div class="sample-banner">{U["draft"]}</div>' if draft else ""
     period_txt = L(p, "period", lang) or ""
@@ -673,6 +676,19 @@ def update_page(p, lang, older=None, newer=None):
     if newer:
         links.append(f'<a class="next" href="{url_for(f"/updates/{newer['id']}/", lang)}"><small>{"下一期 →" if lang == "zh" else "Next →"}</small>{e(L(newer, "title", lang))}</a>')
     nav = f'<nav class="post-nav">{"".join(links)}</nav>' if links else ""
+    full = f"""{hl_html}
+      {note}
+      <div class="grid cols-2">
+        <a class="btn block pdf-open" href="{e(pdf)}" target="_blank" rel="noopener">{U['open']}</a>
+        <a class="btn secondary block" href="{e(pdf)}" download>{U['download']}</a>
+      </div>
+      <div id="pdf-pages" class="stack" data-pdf="{e(pdf)}"><div class="card center muted">{U['loading']}</div></div>"""
+    if cards:
+        # 有圖卡：圖卡行先，完整文字版（重點＋PDF，連資料來源）收埋，撳開先載入 PDF
+        body = (market_cards.render(cards, lang)
+                + f'<details class="full-text" id="full-text"><summary>{U["full"]}</summary><div class="stack">{full}</div></details>')
+    else:
+        body = ("" if hl_html.strip() else f"<p>{e(summary)}</p>") + full
     # 文章／PDF 頁唔放頁底預約掣。頂欄「預約傾談」同頁尾連結保留；PDF 同內文唔改。
     src = f"""<!doctype html>
 <html lang="{S['html']}">
@@ -692,14 +708,7 @@ def update_page(p, lang, older=None, newer=None):
     <article class="stack">
       <div><span class="badge">{e(p['date'])}</span> <span class="muted" style="font-size:13px">{period}{U['asof'].format(d=e(p.get('dataAsOf', p['date'])))}</span></div>
       <h1>{e(title)}</h1>
-      {'' if hl_html.strip() else '<p>' + e(summary) + '</p>'}
-      {hl_html}
-      {note}
-      <div class="grid cols-2">
-        <a class="btn block pdf-open" href="{e(pdf)}" target="_blank" rel="noopener">{U['open']}</a>
-        <a class="btn secondary block" href="{e(pdf)}" download>{U['download']}</a>
-      </div>
-      <div id="pdf-pages" class="stack" data-pdf="{e(pdf)}"><div class="card center muted">{U['loading']}</div></div>
+      {body}
     </article>
     {nav}
     {checkup_teaser(lang, "market")}
