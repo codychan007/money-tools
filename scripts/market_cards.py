@@ -79,12 +79,19 @@ def art_candles():
     return ground() + candles(2, 2, [(1, 5, False), (4, 6, False), (9, 7, False), (12, 5, True), (9, 5, True), (6, 5, True), (4, 5, True)]) + helper("worried", 32, 8)
 
 
-def art_chip():
+def chip_rects():
     chip = [(4, 4, 16, 16, NAVY), (6, 6, 12, 12, INK)]
     for i in range(4):
         chip += [(5.5 + i * 4, 2, 1.5, 2, GOLD), (5.5 + i * 4, 20, 1.5, 2, GOLD), (2, 5.5 + i * 4, 2, 1.5, GOLD), (20, 5.5 + i * 4, 2, 1.5, GOLD)]
-    ai = sprite([".YY..Y", "Y..Y.Y", "YYYY.Y", "Y..Y.Y", "Y..Y.Y"], 9, 9.5)
-    return ground() + chip + ai + helper("happy", 22.5, 8) + arrow(True, 38, 6)
+    return chip + sprite([".YY..Y", "Y..Y.Y", "YYYY.Y", "Y..Y.Y", "Y..Y.Y"], 9, 9.5)
+
+
+def art_chip():
+    return ground() + chip_rects() + helper("happy", 22.5, 8) + arrow(True, 38, 6)
+
+
+def art_chipdown():
+    return ground() + chip_rects() + helper("worried", 22.5, 8) + arrow(False, 38, 6)
 
 
 def art_lift():
@@ -111,13 +118,48 @@ def art_bank():
     return ground() + b + helper("ok", 28, 8)
 
 
+def barrel(x=4, y=4, h=18):
+    k = h / 18
+    return [(x + 1, y, 14, h, NAVY)] + [(x, y + t * k, 16, 1.5 * k, INK) for t in (0, 6, 12)] + sprite(["..Y..", ".YYY.", "YYYYY", "YYYYY"], x + 5.5, y + 1.8)
+
+
 def art_oil():
-    d = [(5, 4, 14, 18, NAVY), (4, 4, 16, 1.5, INK), (4, 10, 16, 1.5, INK), (4, 16, 16, 1.5, INK)] + sprite(["..Y..", ".YYY.", "YYYYY", "YYYYY"], 9.5, 5.8)
-    return ground() + d + helper("ok", 27, 8)
+    return ground() + barrel() + helper("ok", 27, 8)
 
 
-ART = {"coaster": art_coaster, "candles": art_candles, "chip": art_chip, "lift": art_lift,
-       "up": art_up, "down": art_down, "bank": art_bank, "oil": art_oil}
+def art_oilup():
+    return ground() + barrel() + helper("ok", 22.5, 8) + arrow(True, 38, 6)
+
+
+def art_oildown():
+    return ground() + barrel() + helper("happy", 22.5, 8) + arrow(False, 38, 6)
+
+
+def art_split():
+    # 業績兩極：左邊開心升，右邊擔心跌
+    return ground() + arrow(True, 1, 8) + helper("happy", 9, 8) + [(23.6, 2, .8, 20, STEEL)] + helper("worried", 25, 8) + arrow(False, 39.5, 8)
+
+
+def art_vote():
+    # 投票箱
+    box = [(5, 10, 18, 12, SHU), (4, 8.5, 20, 2, INK), (10, 9, 8, .8, "#FFFFFF"), (11, 1, 6, 8, "#FFFFFF"), (11, 1, 6, .6, INK), (11, 1, .6, 8, INK), (16.4, 1, .6, 8, INK)]
+    box += [(12.5, 4.5, 1, 1, UP), (13.3, 5.4, 1, 1, UP), (14.1, 4, 1, 1.4, UP), (14.9, 2.8, 1, 1.4, UP), (9, 14, 10, 4, GOLD)]
+    return ground() + box + helper("ok", 29, 8)
+
+
+def art_seesaw():
+    # 蹺蹺板：AI 晶片跌落嚟，油桶升上去
+    plank = [(2 + i * 2, 17.5 - i * .42, 2, 1.4, STEEL) for i in range(22)]
+    chip = [(5, 7.5, 9, 9, NAVY), (6.3, 8.8, 6.4, 6.4, INK)] + [(5.8 + i * 2.6, 6.5, 1, 1, GOLD) for i in range(3)] + [(4, 8.6 + i * 2.6, 1, 1, GOLD) for i in range(3)] + [(14, 8.6 + i * 2.6, 1, 1, GOLD) for i in range(3)]
+    chip += [(7.2, 10.4, .8, 3.4, GOLD), (9.2, 10.4, .8, 3.4, GOLD), (8, 9.7, 1.2, .8, GOLD), (8, 11.6, 1.2, .8, GOLD), (11, 9.7, .8, 4.1, GOLD)]
+    oil = [(35, -1.5, 9, 10.5, NAVY), (34.4, -1.5, 10.2, 1, INK), (34.4, 3.2, 10.2, 1, INK), (34.4, 7.8, 10.2, 1, INK), (39, 4.6, 1, 1, GOLD), (38.3, 5.5, 2.4, 1.6, GOLD)]
+    base = [(22 - i, 14.6 + i * 1.5, 3 + i * 2, 1.5, INK) for i in range(5)]
+    return ground() + plank + chip + oil + base + arrow(False, 17, 1) + arrow(True, 25, 1)
+
+
+ART = {"coaster": art_coaster, "candles": art_candles, "chip": art_chip, "chipdown": art_chipdown, "lift": art_lift,
+       "up": art_up, "down": art_down, "bank": art_bank, "oil": art_oil, "oilup": art_oilup, "oildown": art_oildown,
+       "split": art_split, "vote": art_vote, "seesaw": art_seesaw}
 
 WEATHER = {
     "sunny": (["......Y......", "..Y.......Y..", "....YYYYY....", "...YYYYYYY...", "Y..YYYYYYY..Y", "...YYYYYYY...", "....YYYYY....", "..Y.......Y..", "......Y......"],
@@ -184,7 +226,8 @@ def check(d):
             for x in c.get("dates", []):
                 bi(x.get("date"), "date", f"{w}.dates.date")
                 bi(x.get("text"), "item", f"{w}.dates.text")
-            if [x.get("kind") for x in c.get("weather", [])] != list(WEATHER):
+            # 當期 PDF 有寫三個情景先放；冇就唔好自己作
+            if c.get("weather") and [x.get("kind") for x in c["weather"]] != list(WEATHER):
                 err.append(f"{w}：weather 要齊 sunny、cloudy、rainy，次序唔好變")
             for x in c.get("weather", []):
                 bi(x.get("text"), "weather", f"{w}.weather")

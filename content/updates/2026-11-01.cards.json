@@ -1,0 +1,78 @@
+{
+  "cards": [
+    {
+      "type": "cover",
+      "art": "down",
+      "title": {"zh": "晶片股一日崩跌", "en": "Chip stocks plunged in a day"},
+      "text": {"zh": "10 月 26 日至 30 日：科技巨頭業績，有人歡喜有人愁。", "en": "26–30 October: a split set of Big Tech results."},
+      "stats": [
+        {"value": "-2.0%", "dir": "down", "label": {"zh": "納指一週", "en": "Nasdaq, one week"}},
+        {"value": "+0.9%", "dir": "up", "label": {"zh": "恒指一週", "en": "Hang Seng, one week"}}
+      ]
+    },
+    {
+      "type": "bars",
+      "title": {"zh": "一週計，邊個升邊個跌？", "en": "One week: who rose, who fell?"},
+      "rows": [
+        {"name": {"zh": "歐洲 Stoxx 600", "en": "Stoxx Europe 600"}, "pct": 1.7},
+        {"name": {"zh": "日經 225", "en": "Nikkei 225"}, "pct": 1.0},
+        {"name": {"zh": "恒生指數", "en": "Hang Seng Index"}, "pct": 0.9},
+        {"name": {"zh": "標普 500", "en": "S&P 500"}, "pct": -0.6},
+        {"name": {"zh": "道瓊斯", "en": "Dow Jones"}, "pct": -0.9},
+        {"name": {"zh": "納斯達克", "en": "Nasdaq"}, "pct": -2.0},
+        {"name": {"zh": "上證綜指", "en": "Shanghai Composite"}, "pct": -2.5},
+        {"name": {"zh": "恒生科技", "en": "Hang Seng Tech"}, "pct": -3.0}
+      ],
+      "note": {"zh": "10 月 23 日收市對 10 月 30 日收市", "en": "Close on 23 October to close on 30 October"}
+    },
+    {
+      "type": "story",
+      "art": "split",
+      "title": {"zh": "科技巨頭業績兩極", "en": "Big Tech results split"},
+      "stats": [
+        {"value": "約 +4%", "value_en": "≈ +4%", "dir": "up", "label": {"zh": "微軟股價", "en": "Microsoft shares"}},
+        {"value": "-12.6%", "dir": "down", "label": {"zh": "Alphabet 單日", "en": "Alphabet, one day"}}
+      ],
+      "text": {"zh": "微軟雲業務 Azure 增長 48%；Alphabet 自由現金流轉負。", "en": "Microsoft's Azure cloud grew 48%. Alphabet's free cash flow turned negative."},
+      "you": {"zh": "睇業績唔好淨係睇賺幾多，仲要睇投資之後剩低幾多現金。", "en": "Don't just look at profit. Check how much cash is left after investment."}
+    },
+    {
+      "type": "story",
+      "art": "chipdown",
+      "title": {"zh": "Intel 單日跌約 29%", "en": "Intel fell about 29% in a day"},
+      "stats": [
+        {"value": "約 -29%", "value_en": "≈ -29%", "dir": "down", "label": {"zh": "10/30 單日", "en": "Intel on 30 Oct"}},
+        {"value": "-7.2%", "dir": "down", "label": {"zh": "費城半導體當日", "en": "Chip index that day"}}
+      ],
+      "text": {"zh": "第四季指引疲弱，拖低成個晶片板塊。", "en": "A weak fourth-quarter outlook dragged down the whole chip sector."},
+      "you": {"zh": "一份業績就可以令一間公司大跌，唔好將錢集中押一隻股票。", "en": "One report can sink one company. Don't put all your money in a single stock."}
+    },
+    {
+      "type": "story",
+      "art": "bank",
+      "title": {"zh": "聯儲局按兵不動", "en": "The Fed stood still"},
+      "stats": [
+        {"value": "10 比 2", "value_en": "10 to 2", "dir": "flat", "label": {"zh": "兩票主張即時加息", "en": "Two voted to hike now"}},
+        {"value": "75–85%", "dir": "flat", "label": {"zh": "市場估 12 月加息", "en": "Odds of a Dec hike"}}
+      ],
+      "text": {"zh": "利率維持 3.75% 至 4.00%，但聲明話通脹仍然偏高。", "en": "Rates stayed at 3.75%–4.00%, but the Fed said inflation was still elevated."},
+      "you": {"zh": "市場仲估會再加息，借錢成本未必咁快回落。", "en": "Markets still expected another hike, so borrowing costs may not fall soon."}
+    },
+    {
+      "type": "next",
+      "title": {"zh": "11 月初留意咩？", "en": "What to watch in early November"},
+      "dates": [
+        {"date": {"zh": "11 月 3 日", "en": "3 Nov"}, "text": {"zh": "美國中期選舉", "en": "US midterm elections"}},
+        {"date": {"zh": "11 月 6 日", "en": "6 Nov"}, "text": {"zh": "美國 10 月就業報告", "en": "US jobs report for October"}},
+        {"date": {"zh": "12 月 9 日", "en": "9 Dec"}, "text": {"zh": "聯儲局議息", "en": "Fed rate decision"}}
+      ],
+      "weather": [
+        {"kind": "sunny", "text": {"zh": "美伊達成協議，油價同加息預期回落", "en": "A US–Iran deal brings down oil and hike expectations"}},
+        {"kind": "cloudy", "text": {"zh": "AI 投資回報爭議持續，波動加劇", "en": "The debate over AI returns goes on and swings grow"}},
+        {"kind": "rainy", "text": {"zh": "就業通脹偏熱，加上中東升級，股債同跌", "en": "Hot data and Middle East escalation hit both shares and bonds"}}
+      ],
+      "note": {"zh": "以上係可能出現嘅情景，唔係預測，亦唔係保證。", "en": "These are possible scenarios, not forecasts or guarantees."},
+      "you": {"zh": "先預留 3 至 6 個月緊急備用金同基本保障，先考慮投資。", "en": "Set aside 3 to 6 months of emergency money and basic cover before you invest."}
+    }
+  ]
+}

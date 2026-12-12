@@ -1,0 +1,73 @@
+{
+  "cards": [
+    {
+      "type": "cover",
+      "art": "seesaw",
+      "title": {"zh": "AI 股急跌，油價抽升", "en": "AI stocks slid while oil jumped"},
+      "text": {"zh": "10 月 5 日至 16 日：資金由科技股走去其他板塊。", "en": "5–16 October: money moved out of tech into other sectors."},
+      "stats": [
+        {"value": "-4.5%", "dir": "down", "label": {"zh": "納指 10/12–16", "en": "Nasdaq, 12–16 Oct"}},
+        {"value": "$109.9", "dir": "up", "label": {"zh": "布蘭特 10/16 收市", "en": "Brent close, 16 Oct"}}
+      ]
+    },
+    {
+      "type": "bars",
+      "title": {"zh": "第二週，邊個升邊個跌？", "en": "Week two: who rose, who fell?"},
+      "rows": [
+        {"name": {"zh": "歐洲 Stoxx 600", "en": "Stoxx Europe 600"}, "pct": 2.1},
+        {"name": {"zh": "道瓊斯", "en": "Dow Jones"}, "pct": 0.7},
+        {"name": {"zh": "恒生指數", "en": "Hang Seng Index"}, "pct": -0.1},
+        {"name": {"zh": "標普 500", "en": "S&P 500"}, "pct": -1.9},
+        {"name": {"zh": "納斯達克", "en": "Nasdaq"}, "pct": -4.5},
+        {"name": {"zh": "日經 225", "en": "Nikkei 225"}, "pct": -5.4}
+      ],
+      "note": {"zh": "10 月 12 日至 16 日一週計", "en": "For the week of 12–16 October"}
+    },
+    {
+      "type": "story",
+      "art": "chipdown",
+      "title": {"zh": "晶片股連跌 8 日", "en": "Chip stocks fell 8 days running"},
+      "stats": [
+        {"value": "-11.8%", "dir": "down", "label": {"zh": "半導體 ETF 一週", "en": "Chip ETF, one week"}},
+        {"value": "-6.6%", "dir": "down", "label": {"zh": "輝達一週", "en": "Nvidia, one week"}}
+      ],
+      "text": {"zh": "市場擔心 AI 投資過度，亦擔心中國競爭。", "en": "Markets worried about too much AI spending and about competition from China."},
+      "you": {"zh": "一個主題升得快，回調時都可以跌得深，分散好重要。", "en": "A theme that rises fast can also fall hard. Spreading your money matters."}
+    },
+    {
+      "type": "story",
+      "art": "oilup",
+      "title": {"zh": "油價重上 110 美元", "en": "Oil back at US$110"},
+      "stats": [
+        {"value": "約 +5%", "value_en": "≈ +5%", "dir": "up", "label": {"zh": "布蘭特一週", "en": "Brent, one week"}},
+        {"value": "逾 75%", "value_en": "75%+", "dir": "up", "label": {"zh": "原油今年累升", "en": "Crude, year to date"}}
+      ],
+      "text": {"zh": "中東衝突，加上俄烏互襲能源設施，令人擔心供應。", "en": "Conflict in the Middle East and Russia–Ukraine strikes on energy sites raised supply worries."},
+      "you": {"zh": "油價持續高企，會增加央行維持高息、甚至再加息嘅壓力。", "en": "If oil stays high, central banks face more pressure to keep rates high, or raise them again."}
+    },
+    {
+      "type": "story",
+      "art": "bank",
+      "title": {"zh": "通脹回升，央行未放鬆", "en": "Inflation up, no easing yet"},
+      "stats": [
+        {"value": "3.7%", "dir": "flat", "label": {"zh": "美國 9 月通脹按年", "en": "US inflation, Sept YoY"}},
+        {"value": "約 5.1%", "value_en": "≈ 5.1%", "dir": "flat", "label": {"zh": "美國 10 年期債息", "en": "US 10-year yield"}}
+      ],
+      "text": {"zh": "聯儲局 9 月已加息至 3.75% 至 4.00%，係 2023 年以來首次。", "en": "The Fed raised rates to 3.75%–4.00% in September, its first hike since 2023."},
+      "you": {"zh": "加息令借貸成本上升，高增長科技股亦容易受壓。", "en": "Higher rates make borrowing dearer and often weigh on fast-growing tech stocks."}
+    },
+    {
+      "type": "next",
+      "title": {"zh": "10 月尾留意咩？", "en": "What to watch in late October"},
+      "dates": [
+        {"date": {"zh": "10 月 21 日", "en": "21 Oct"}, "text": {"zh": "Tesla、Meta 等公布業績", "en": "Tesla, Meta and others report"}},
+        {"date": {"zh": "10 月 28 日", "en": "28 Oct"}, "text": {"zh": "美國聯儲局議息", "en": "US Fed rate decision"}},
+        {"date": {"zh": "10 月 29 日", "en": "29 Oct"}, "text": {"zh": "歐洲央行議息", "en": "European Central Bank decision"}},
+        {"date": {"zh": "10 月 30 日", "en": "30 Oct"}, "text": {"zh": "日本央行議息", "en": "Bank of Japan decision"}},
+        {"date": {"zh": "11 月 3 日", "en": "3 Nov"}, "text": {"zh": "美國中期選舉", "en": "US midterm elections"}}
+      ],
+      "note": {"zh": "只係截至 10 月 18 日已公布嘅日程，唔係預測。", "en": "Dates announced as of 18 October, not forecasts."},
+      "you": {"zh": "短期波動係常態。先預留應急錢、了解保障需要，再考慮投資。", "en": "Short-term swings are normal. Set aside emergency money and check your cover needs before investing."}
+    }
+  ]
+}

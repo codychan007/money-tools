@@ -1,0 +1,79 @@
+{
+  "cards": [
+    {
+      "type": "cover",
+      "art": "vote",
+      "title": {"zh": "選舉後，市場大上大落", "en": "Markets swung after the midterms"},
+      "text": {"zh": "11 月 3 日至 16 日：民主黨贏到參眾兩院，市場擔心 AI 規管收緊。", "en": "3–16 November: Democrats won both houses, and markets feared tighter AI rules."},
+      "stats": [
+        {"value": "+3.0%", "dir": "up", "label": {"zh": "道指 11/4 單日", "en": "Dow on 4 Nov"}},
+        {"value": "-5.5%", "dir": "down", "label": {"zh": "納指 11/5 單日", "en": "Nasdaq on 5 Nov"}}
+      ]
+    },
+    {
+      "type": "bars",
+      "title": {"zh": "兩週計，邊個升邊個跌？", "en": "Who rose, who fell?"},
+      "rows": [
+        {"name": {"zh": "歐洲 Stoxx 600", "en": "Stoxx Europe 600"}, "pct": 2.4},
+        {"name": {"zh": "恒生指數", "en": "Hang Seng Index"}, "pct": 2.0},
+        {"name": {"zh": "恒生科技", "en": "Hang Seng Tech"}, "pct": 1.2},
+        {"name": {"zh": "上證綜指", "en": "Shanghai Composite"}, "pct": 0.1},
+        {"name": {"zh": "道瓊斯", "en": "Dow Jones"}, "pct": -0.3},
+        {"name": {"zh": "標普 500", "en": "S&P 500"}, "pct": -2.2},
+        {"name": {"zh": "納斯達克", "en": "Nasdaq"}, "pct": -3.6},
+        {"name": {"zh": "日經 225", "en": "Nikkei 225"}, "pct": -5.7}
+      ],
+      "note": {"zh": "10 月 30 日收市對 11 月 16 日收市", "en": "Close on 30 October to close on 16 November"}
+    },
+    {
+      "type": "story",
+      "art": "oildown",
+      "title": {"zh": "油價急跌近兩成", "en": "Oil fell nearly a fifth"},
+      "stats": [
+        {"value": "-18.5%", "dir": "down", "label": {"zh": "布蘭特期間", "en": "Brent over the period"}},
+        {"value": "$92.44", "dir": "flat", "label": {"zh": "布蘭特 11/16 結算", "en": "Brent, 16 Nov"}}
+      ],
+      "text": {"zh": "中東出口恢復得快，國際能源署估第四季供應過剩。", "en": "Middle East exports recovered quickly, and the IEA now expects a fourth-quarter surplus."},
+      "you": {"zh": "油價回落如果持續，或可減輕通脹壓力，但航運風險未散。", "en": "If it lasts, cheaper oil may ease inflation. Shipping risk hasn't gone away."}
+    },
+    {
+      "type": "story",
+      "art": "bank",
+      "title": {"zh": "加息機會升至約九成", "en": "Hike odds rose to about 90%"},
+      "stats": [
+        {"value": "16.5 萬", "value_en": "165,000", "dir": "flat", "label": {"zh": "美國 10 月新增職位", "en": "US jobs added in Oct"}},
+        {"value": "+0.4%", "dir": "flat", "label": {"zh": "美國物價按月", "en": "US prices, month on month"}}
+      ],
+      "text": {"zh": "就業同通脹都高過預期，市場估 12 月 9 日加 0.25 厘。", "en": "Jobs and inflation both beat forecasts. Markets priced in a 0.25-point hike on 9 December."},
+      "you": {"zh": "港元同美元掛鈎，美國利率變化往往會影響本地借貸成本。", "en": "The Hong Kong dollar is pegged to the US dollar, so US rates often feed into borrowing costs here."}
+    },
+    {
+      "type": "story",
+      "art": "chipdown",
+      "title": {"zh": "輝達突然換帥", "en": "Nvidia's sudden change at the top"},
+      "stats": [
+        {"value": "約 -13%", "value_en": "≈ -13%", "dir": "down", "label": {"zh": "輝達當週", "en": "Nvidia that week"}},
+        {"value": "-4.1%", "dir": "down", "label": {"zh": "輝達 11/16 單日", "en": "Nvidia on 16 Nov"}}
+      ],
+      "text": {"zh": "黃仁勳 11 月 12 日辭任行政總裁，由財務總監暫代。公司未詳細說明原因。", "en": "Jensen Huang resigned as CEO on 12 November and the CFO stepped in. The company gave no detailed reason."},
+      "you": {"zh": "一間龍頭公司嘅管理層消息，都可以令成個板塊大幅波動。", "en": "Management news at one market leader can swing a whole sector."}
+    },
+    {
+      "type": "next",
+      "title": {"zh": "之後留意咩？", "en": "What to watch next"},
+      "dates": [
+        {"date": {"zh": "11 月 17 日", "en": "17 Nov"}, "text": {"zh": "輝達第三季業績", "en": "Nvidia third-quarter results"}},
+        {"date": {"zh": "11 月 19 日", "en": "19 Nov"}, "text": {"zh": "Anthropic 預定上市", "en": "Anthropic due to list"}},
+        {"date": {"zh": "12 月 4 日", "en": "4 Dec"}, "text": {"zh": "美國 11 月就業報告", "en": "US jobs report for November"}},
+        {"date": {"zh": "12 月 9 日", "en": "9 Dec"}, "text": {"zh": "聯儲局議息", "en": "Fed rate decision"}}
+      ],
+      "weather": [
+        {"kind": "sunny", "text": {"zh": "輝達業績穩住信心，油價回落紓緩通脹", "en": "Nvidia steadies nerves and cheaper oil eases inflation"}},
+        {"kind": "cloudy", "text": {"zh": "加息大致已定價，市場維持高波動", "en": "The hike is largely priced in and markets stay volatile"}},
+        {"kind": "rainy", "text": {"zh": "加息大過預期，或者荷莫茲局勢再升級", "en": "A bigger hike than expected, or fresh trouble in Hormuz"}}
+      ],
+      "note": {"zh": "以上係可能出現嘅情景，唔係預測，亦唔係保證。", "en": "These are possible scenarios, not forecasts or guarantees."},
+      "you": {"zh": "先搞清楚現金流，預留 3 至 6 個月備用金同基本保障。", "en": "Know your cash flow first. Set aside 3 to 6 months of spending and basic cover."}
+    }
+  ]
+}
