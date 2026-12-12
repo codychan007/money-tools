@@ -100,7 +100,7 @@ function render() {
     out.push(`<section class="card"><h2>${t('分享到 IG Story', 'Share to your IG Story')}</h2>
       <p class="muted mt0">${t('分享圖會顯示分數、儲蓄比例同達標時間，唔會顯示你嘅收入或者存款。', "The image shows your score, savings share and time to goal. It doesn't show your income or savings.")}</p>
       <label class="toggle"><input type="checkbox" id="show-amounts"> ${t('喺圖入面顯示目標金額', 'Show my goal amount in the image')}</label>
-      ${j.health.persona ? `<label class="toggle"><input type="checkbox" id="show-persona"> ${esc(t(`喺圖入面顯示我嘅理財性格（${persona(j.health.persona).name}）`, `Show my money type in the image (${persona(j.health.persona).name})`))}</label>` : ''}
+      ${j.health.persona ? `<label class="toggle"><input type="checkbox" id="show-persona"> ${t('喺圖入面顯示我嘅理財性格', 'Show my money type in the image')}</label>` : ''}
       <button class="btn block" id="share-btn">${t('生成「3 步完成」分享圖', 'Create my "3 steps done" image')}</button>
       <div class="share-preview" id="share-preview"></div></section>`);
   }

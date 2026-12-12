@@ -255,7 +255,6 @@ function showResult({ restore = false } = {}) {
   $('total').className = `big-result grade-${g.tone}`;
   const pk = personaKey(r, answers), P = persona(pk);
   lastResult.persona = P;
-  if ($('show-persona-name')) $('show-persona-name').textContent = t(`喺圖入面顯示我嘅理財性格（${P.name}）`, `Show my money type in the image (${P.name})`);
   const pBox = $('persona');
   if (pBox) pBox.innerHTML = `<section class="persona-card" style="--p-color:${P.color}">
       ${mascotSvg(P.mood, { size: 84 })}
