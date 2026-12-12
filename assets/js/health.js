@@ -1,4 +1,4 @@
-import { mascotSvg, say, drawMascot } from './mascot.js';
+import { mascotSvg, say } from './mascot.js';
 import { personaKey, persona } from './persona.js';
 import { mountLayout, money, readNum, moneyInput, loadJSON, esc } from './layout.js';
 import { healthScores, healthGrade, takeHome } from './finance.js';
@@ -255,6 +255,7 @@ function showResult({ restore = false } = {}) {
   $('total').className = `big-result grade-${g.tone}`;
   const pk = personaKey(r, answers), P = persona(pk);
   lastResult.persona = P;
+  if ($('show-persona-name')) $('show-persona-name').textContent = t(`喺圖入面顯示我嘅理財性格（${P.name}）`, `Show my money type in the image (${P.name})`);
   const pBox = $('persona');
   if (pBox) pBox.innerHTML = `<section class="persona-card" style="--p-color:${P.color}">
       ${mascotSvg(P.mood, { size: 84 })}
@@ -306,10 +307,10 @@ $('share-btn').addEventListener('click', () => {
   const { r, label } = lastResult;
   const cv = buildCard({
     kicker: t('理財健康檢查', 'Money health check'),
-    title: lastResult.persona ? t(`我係「${lastResult.persona.name}」`, `I'm a "${lastResult.persona.name}"`) : t('我嘅理財健康分數係……', 'My money health score is…'),
+    title: t('我嘅理財健康分數係……', 'My money health score is…'),
+    persona: $('show-persona')?.checked ? lastResult.persona : null,   // 訪客自己剔先放
     big: `${r.total}`, bigSub: t(`滿分 100・${label}`, `out of 100 · ${label}`),
     draw(ctx, box, { C, FONT }) {
-      if (lastResult.persona) drawMascot(ctx, box.x + box.w - 120, box.y - 300, 9, lastResult.persona.mood);
       // 雷達圖
       const keys = Object.keys(r.dims), N = keys.length;
       // 雷達圖同下面 5 條分項要全部收喺白卡入面（白卡底 ≈ box.y + 710），唔好壓到頁尾

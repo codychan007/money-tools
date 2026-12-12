@@ -2,7 +2,7 @@
 import { mountLayout, money, ym, esc } from './layout.js';
 import { t, P, EN } from './i18n.js';
 import { persona } from './persona.js';
-import { mascotSvg, drawMascot } from './mascot.js';
+import { mascotSvg } from './mascot.js';
 import { buildCard, shareCanvas } from './sharecard.js';
 import { igUrl } from './config.js';
 import { readJourney, clearJourney, STEPS, stepName, stepUrl, doneCount, chatCard, hideBottomCta } from './journey.js';
@@ -154,17 +154,8 @@ $('report').addEventListener('click', e => {
   const cv = buildCard({
     kicker: t('理財體檢 3 步・全部完成', '3-step money check-up · all done'),
     title: t('我做完 3 步理財體檢！', pz ? 'I did all 3 steps!' : 'I finished the 3-step check-up!'),   // 有性格色牌時，英文標題要一行過
-    big: `${h.total}`, bigSub: t(`理財健康分數・${GRADE[h.tone] || ''}`, `Money health score · ${GRADE[h.tone] || ''}`),
-    draw(ctx, box, { C, FONT, stamp, rr }) {
-      if (pz) {   // 標題下面一條性格色牌，加小角色
-        const label = t(`理財性格：${pz.name}`, `Money type: ${pz.name}`);
-        ctx.font = `700 40px ${FONT}`;
-        const w = ctx.measureText(label).width + 56;
-        ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(`--persona-${pz.key}`).trim() || C.shu;
-        rr(ctx, 80, 446, w, 72, 14); ctx.fill();
-        ctx.fillStyle = '#FFFFFF'; ctx.fillText(label, 108, 496);
-        drawMascot(ctx, box.x + box.w - 120, box.y - 300, 9, pz.mood);
-      }
+    persona: pz, big: `${h.total}`, bigSub: t(`理財健康分數・${GRADE[h.tone] || ''}`, `Money health score · ${GRADE[h.tone] || ''}`),
+    draw(ctx, box, { C, FONT, stamp }) {
       let y = box.y + 40;
       rows.forEach(([ch, label, value], i) => {
         stamp(ctx, box.x, y, 92, ch);
