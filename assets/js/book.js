@@ -11,10 +11,10 @@ const $ = id => document.getElementById(id);
 const baseMsg = scoreMessage(readJourney().health, true) || (EN ? SITE.whatsappTextEn : SITE.whatsappText);
 
 // ---- 預約前三條必揀題：揀晒先撳得預約；答案只會帶入訊息，網站唔會儲存 ----
-// 傾談方式：網上用 Google 日曆（30 分鐘）；面談用 WhatsApp 約時間同地點（60 分鐘）
+// 傾談方式：網上用 Google 日曆（30 分鐘）；面談用 WhatsApp 約時間同地點（60–75 分鐘）
 const MODES = [
   ['網上（WhatsApp 視像／電話，約 30 分鐘）', 'Online (WhatsApp video / call, about 30 min)'],
-  ['面談（約 60 分鐘）', 'In person (about 60 min)'],
+  ['面談（約 60–75 分鐘）', 'In person (about 60–75 min)'],
 ];
 const MODE_SHORT = [['網上', 'Online'], ['面談', 'In person']];
 const FACE = 1;
@@ -81,7 +81,7 @@ function refresh() {
   if (ok) {
     const a = answers();
     const extra = face
-      ? t(`\n想約：面談（約 60 分鐘）\n想傾：${a.topic}\n方便時間：${a.time}\n地點：可以再傾`, `\nI'd like: an in-person chat (about 60 min)\nMain topic: ${a.topic}\nTimes that suit me: ${a.time}\nPlace: happy to discuss`)
+      ? t(`\n想約：面談（約 60–75 分鐘）\n想傾：${a.topic}\n方便時間：${a.time}\n地點：可以再傾`, `\nI'd like: an in-person chat (about 60–75 min)\nMain topic: ${a.topic}\nTimes that suit me: ${a.time}\nPlace: happy to discuss`)
       : t(`\n傾談方式：${a.mode}\n想傾：${a.topic}\n方便時間：${a.time}`, `\nFormat: ${a.mode}\nMain topic: ${a.topic}\nTimes that suit me: ${a.time}`);
     $('wa').href = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(baseMsg + extra)}`;
     $('prebook-hint').classList.remove('nudge');
