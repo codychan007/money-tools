@@ -11,7 +11,13 @@ const legacyId = params.get('id');
 if (legacyId && /^[\w-]+$/.test(legacyId)) location.replace(`${P}/updates/${legacyId}/`);
 
 const pdfBox = document.getElementById('pdf-pages');
-if (pdfBox?.dataset.pdf) renderPdf(pdfBox.dataset.pdf, pdfBox);
+const fullText = document.getElementById('full-text');
+if (pdfBox?.dataset.pdf) {
+  const draw = () => renderPdf(pdfBox.dataset.pdf, pdfBox);
+  // 有圖卡嘅期數：PDF 收埋喺「完整文字版」，撳開先載入，慳流量
+  if (fullText && !fullText.open) fullText.addEventListener('toggle', draw, { once: true });
+  else draw();
+}
 
 // 正式站唔列出草稿。只限本機同 Cloudflare Pages 預覽網址（唔包括 codychan813.pages.dev）。
 function draftPreviewAllowed() {
