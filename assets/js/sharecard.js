@@ -5,6 +5,7 @@
 import { SITE } from './config.js';
 import { t } from './i18n.js';
 import { esc } from './esc.js';
+import { drawMascot } from './mascot.js';
 
 const W = 1080, H = 1920;
 const FONT = '"Noto Sans HK", "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif';
@@ -68,9 +69,20 @@ export function buildCard(opts) {
   ctx.fillStyle = C.ink2; ctx.font = `400 28px ${FONT}`; ctx.fillText(SITE.byline, 200, 194);
 
   // 標題
-  ctx.fillStyle = C.shu; ctx.font = `700 38px ${FONT}`; ctx.fillText(opts.kicker || '', 80, 320);
+  // 標題得一行、又冇性格色牌：標題落低少少，唔好同白卡之間空一截
+  const pz = opts.persona;
+  ctx.font = `700 64px ${SERIF}`;
+  const dy = !pz && ctx.measureText(opts.title || '').width <= W - 160 ? 60 : 0;
+  ctx.fillStyle = C.shu; ctx.font = `700 38px ${FONT}`; ctx.fillText(opts.kicker || '', 80, 320 + dy);
   ctx.fillStyle = C.ink; ctx.font = `700 64px ${SERIF}`;
-  wrapText(ctx, opts.title || '', 80, 410, W - 160, 84);
+  wrapText(ctx, opts.title || '', 80, 410 + dy, W - 160, 84);
+  if (pz) {   // 理財性格色牌：底色同網頁性格卡一樣（訪客自己剔先有；標題要一行過）
+    const label = t(`理財性格：${pz.name}`, `Money type: ${pz.name}`);
+    ctx.font = `700 40px ${FONT}`;
+    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(`--persona-${pz.key}`).trim() || C.shu;
+    rr(ctx, 80, 446, ctx.measureText(label).width + 56, 72, 14); ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; ctx.fillText(label, 108, 496);
+  }
 
   // 內容卡
   const box = { x: 60, y: 560, w: W - 120, h: 1040 };
@@ -84,6 +96,7 @@ export function buildCard(opts) {
     ctx.fillText(opts.bigSub || '', W / 2, box.y + 270);
     ctx.textAlign = 'left';
   }
+  if (pz) drawMascot(ctx, box.x + box.w - 180, box.y + 30, 9, pz.mood);
   if (opts.draw) opts.draw(ctx, { x: box.x + 60, y: box.y + (opts.big ? 330 : 80), w: box.w - 120, h: box.h - 400 }, { C, FONT, rr, stamp });
 
   // 頁尾
