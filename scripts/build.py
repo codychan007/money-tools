@@ -477,6 +477,8 @@ def finish_page(src, path, extra_ld=None, noindex=False):
     src = apply_cta(src, lang)
     if "<div data-avatar></div>" in src:
         src = src.replace("<div data-avatar></div>", avatar(lang))
+    # 8-bit 小角色：同 assets/js/mascot.js 一樣，直接寫入 HTML，開頁唔會跳位
+    src = re.sub(r'<span data-helper="(\w+)"></span>', lambda mm: market_cards.svg(market_cards.helper(mm.group(1)), 14, 14, "mascot"), src)
     if "<div data-avatar-hero></div>" in src:
         src = src.replace("<div data-avatar-hero></div>", f'<div class="hero-photo">{avatar(lang, hero=True)}</div>')
     src = re.sub(r'<div data-journey="(\w*)"></div>', lambda mm: journey_bar(mm.group(1), lang), src)

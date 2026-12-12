@@ -799,3 +799,10 @@ ul.mc-bars b { text-align: right; font-variant-numeric: tabular-nums; }
 }
 .full-text > summary { cursor: pointer; font-weight: 700; padding: 14px 16px; border: 1.5px solid var(--ink); border-radius: var(--radius); background: var(--card); }
 .full-text[open] > summary { margin-bottom: 16px; }
+
+/* 首頁小角色：細隻、企喺開始掣上面，唔撳得 */
+.home-helper { margin: 16px 0 0; align-items: center; }
+.home-helper .mascot { width: 60px; height: 60px; }
+.home-helper .say { font-size: 16px; color: var(--ink); }
+.home-helper .say::before { bottom: calc(50% - 8px); } .home-helper .say::after { bottom: calc(50% - 7px); }
+.home-helper + .hero-actions { margin-top: 14px; }
