@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-10",
+  "card": {
+    "type": "story",
+    "art": "bankup",
+    "title": {
+      "zh": "美國加息，香港跟加",
+      "en": "US raises rates, Hong Kong follows"
+    },
+    "stats": [
+      {
+        "value": "+0.25 厘",
+        "value_en": "+0.25 pt",
+        "dir": "flat",
+        "label": {
+          "zh": "美國聯儲局",
+          "en": "US Federal Reserve"
+        }
+      },
+      {
+        "value": "+0.125 厘",
+        "value_en": "+0.125 pt",
+        "dir": "flat",
+        "label": {
+          "zh": "滙豐最優惠利率",
+          "en": "HSBC prime rate"
+        }
+      }
+    ],
+    "text": {
+      "zh": "聯儲局 12 月 9 日一致通過，加至 4.00% 至 4.25%。滙豐 12 月 11 日起，最優惠利率加至 5.125 厘。",
+      "en": "On 9 December the Fed voted unanimously for 4.00%–4.25%. HSBC's prime rate rose to 5.125% from 11 December."
+    },
+    "you": {
+      "zh": "有供樓嘅話，每 100 萬按揭每月大約多供 $69。",
+      "en": "If you have a mortgage, expect to pay about $69 more a month per $1 million."
+    },
+    "note": {
+      "zh": "假設 30 年期、實際按息由 3.25 厘升至 3.375 厘。來源：聯儲局、滙豐公布。",
+      "en": "Assumes 30 years and a mortgage rate rising from 3.25% to 3.375%. Sources: Federal Reserve, HSBC."
+    }
+  }
+}

@@ -11,6 +11,10 @@ const legacyId = params.get('id');
 if (legacyId && /^[\w-]+$/.test(legacyId)) location.replace(`${P}/updates/${legacyId}/`);
 
 const pdfBox = document.getElementById('pdf-pages');
+// 由文章頁「有新消息」連結過嚟：直接打開嗰張大事快訊卡
+const flash = /^#flash-[\d-]+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+if (flash) { flash.open = true; flash.scrollIntoView({ block: 'center' }); }
+
 const fullText = document.getElementById('full-text');
 if (pdfBox?.dataset.pdf) {
   const draw = () => renderPdf(pdfBox.dataset.pdf, pdfBox);
