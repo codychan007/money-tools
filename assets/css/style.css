@@ -830,3 +830,6 @@ ul.mc-bars b { text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 759px) { .brand .by-full { display: none; } .brand .by-short { display: inline; font-size: 11px; letter-spacing: -.01em; } }
 /* 細平板英文選單較長：收起身份，費事頂欄變兩行 */
 @media (min-width: 760px) and (max-width: 830px) { html[lang="en"] .brand .by-role { display: none; } }
+/* 手機版左上角：網站名同身份兩行合埋啲 */
+@media (max-width: 759px) { .brand > span:not(.seal) { line-height: 1.2; } .brand small { display: block; line-height: 1.25; margin-top: 1px; } .brand > span:not(.seal) > br { display: none; } }
+.toggle + .btn { margin-top: 10px; }

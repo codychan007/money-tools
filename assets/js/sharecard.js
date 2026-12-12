@@ -93,9 +93,12 @@ export function buildCard(opts) {
   ctx.fillText(t(SITE.name, SITE.nameEn), W / 2, 1752);
   ctx.font = `400 26px ${FONT}`;
   ctx.fillText(t('資料只喺你部機計，唔會上傳', 'Calculated on your device, never uploaded'), W / 2, 1800);
-  ctx.fillStyle = 'rgba(35,31,28,.55)'; ctx.font = `400 24px ${FONT}`;
-  ctx.fillText(t('結果僅供參考，不構成投資或保險建議；回報率為假設，並非保證。',
-    'For reference only. Not investment or insurance advice. Returns are assumptions, not guarantees.'), W / 2, 1850);
+  ctx.fillStyle = 'rgba(35,31,28,.55)';
+  const legal = t('結果僅供參考，不構成投資或保險建議；回報率為假設，並非保證。',
+    'For reference only. Not investment or insurance advice. Returns are assumptions, not guarantees.');
+  // 英文較長：縮到放得落為止，免責聲明唔可以俾圖邊切走
+  for (let px = 24; px >= 16; px--) { ctx.font = `400 ${px}px ${FONT}`; if (ctx.measureText(legal).width <= W - 80) break; }
+  ctx.fillText(legal, W / 2, 1850);
   ctx.textAlign = 'left';
   return cv;
 }
