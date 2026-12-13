@@ -22,7 +22,7 @@ if (btn && n > 0) {
     btn.textContent = t('睇我嘅理財體檢總結 →', 'See my check-up summary →');
     btn.href = `${P}/checkup/`;
     if (say) say.textContent = t('歡迎返嚟！你嘅總結喺度。', 'Welcome back! Your summary is right here.');
-    if (note) note.textContent = t('3 步已經做晒。可以隨時返嚟睇總結，或者重新做一次。', "You've finished all 3 steps. Come back to the summary any time, or redo a step.");
+    if (note) note.textContent = t('3 步做晒！隨時返嚟睇總結，或者再做一次。', "You've finished all 3 steps. Come back to the summary any time, or redo a step.");
   }
 }
 
