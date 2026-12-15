@@ -1,7 +1,7 @@
 {
   "_說明": "優惠回贈。每兩星期由自動程序（或人手）按官方條款更新。每項必須有 url（官方條款或官方網頁）同 verifiedOn（核實日期）。categories 只可用：dining 餐飲、online 網購、transport 交通、travel 旅遊、supermarket 超市。expiry 過咗會自動隱藏；null 代表官方未列明完結日期。改完請執行 python scripts/validate_deals.py 檢查。 英文版：每項要有 title_en、type_en、highlight_en、conditions_en（同 conditions 一樣多項）；rate 有中文字就要加 rate_en。",
-  "updatedOn": "2026-12-01",
-  "reviewBy": "2026-12-19",
+  "updatedOn": "2026-12-15",
+  "reviewBy": "2027-01-02",
   "categories": {
     "dining": "餐飲",
     "online": "網購",
@@ -42,7 +42,7 @@
       "start": "2026-09-01",
       "expiry": "2027-02-28",
       "url": "https://www.aeon.com.hk/tc/pdf/credit-card/AEONCARDWAKUWAKU_RBBD_TC.pdf",
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-15"
     },
     {
       "title": "Citi 八達通信用卡",
@@ -66,7 +66,7 @@
       "start": "2026-09-01",
       "expiry": "2027-06-30",
       "url": "https://www1.citibank.com.hk/chinese/credit-cards/octopus-cards",
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-15"
     },
     {
       "title": "滙豐信用卡：八達通自動增值",
@@ -93,7 +93,7 @@
       "start": "2026-02-01",
       "expiry": "2027-01-31",
       "url": "https://retailbank.hsbc.com.hk/promo/octopus-aavs/zh-hk/home/",
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-15"
     },
     {
       "title": "中銀 Chill World Mastercard",
@@ -118,7 +118,7 @@
       "start": null,
       "expiry": "2026-12-31",
       "url": "https://www.bochk.com/dam/boccreditcard/chillcard/chill_offer_tnc_tc.pdf",
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-15"
     },
     {
       "title": "Mox Credit",
@@ -142,7 +142,7 @@
       "start": null,
       "expiry": null,
       "url": "https://mox.com/zh/promotions/cashback-with-mox-credit/",
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-15"
     },
     {
       "title": "滙豐信用卡：中國內地餐飲簽賬獎賞",
@@ -172,7 +172,7 @@
       "start": "2026-07-01",
       "expiry": "2026-12-31",
       "url": "https://www.redhotoffers.hsbc.com.hk/media/112417288/2026RedHotSpendingRewards_MainlandChina_Tnc_TC.pdf",
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-15"
     },
     {
       "title": "滙豐信用卡：foodpanda 外賣 5% 回贈",
@@ -203,7 +203,7 @@
       "start": "2026-01-03",
       "expiry": "2026-12-30",
       "url": "https://www.redhotoffers.hsbc.com.hk/media/101115438/tnc_HeroDining2026_Foodpanda_TC.pdf",
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-15"
     },
     {
       "title": "滙豐 Red 信用卡",
@@ -229,7 +229,7 @@
       "start": null,
       "expiry": null,
       "url": "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/",
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-15"
     },
     {
       "title": "恒生 MMPOWER World Mastercard",
@@ -256,7 +256,7 @@
       "start": null,
       "expiry": "2026-12-31",
       "url": "https://www.hangseng.com/zh-hk/personal/cards/products/mmpower-card/",
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-15"
     },
     {
       "title": "富邦 iN ShopBack Visa 白金卡",
@@ -282,7 +282,7 @@
       "start": "2026-06-29",
       "expiry": "2026-12-31",
       "url": "https://www.fubonbank.com.hk/tc/cards/credit-card-products/inshopbackcard.html",
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-15"
     },
     {
       "title": "Citi Cash Back 信用卡",
@@ -309,7 +309,7 @@
       "start": null,
       "expiry": null,
       "url": "https://www.citibank.com.hk/ch/credit-cards/cashback-card/index.html",
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-15"
     },
     {
       "title": "渣打 Simply Cash Visa 卡",
@@ -338,7 +338,36 @@
       "start": null,
       "expiry": null,
       "url": "https://www.sc.com/hk/zh/credit-cards/simplycash/",
-      "verifiedOn": "2026-12-01"
+      "verifiedOn": "2026-12-15"
+    },
+    {
+      "title": "滙豐 EveryMile 信用卡：海外簽賬額外 1.5%",
+      "title_en": "HSBC EveryMile Credit Card: extra 1.5% on overseas spending",
+      "type": "信用卡",
+      "type_en": "Credit card",
+      "categories": [
+        "travel"
+      ],
+      "rate": "額外 1.5%",
+      "rate_en": "Extra 1.5%",
+      "highlight": "以滙豐 EveryMile 信用卡於海外以外幣簽賬，額外 1.5%「獎賞錢」",
+      "highlight_en": "Extra 1.5% RewardCash on overseas spending in foreign currency with the HSBC EveryMile Credit Card",
+      "conditions": [
+        "每個階段（7 至 9 月、10 至 12 月）合資格海外簽賬淨額滿 HK$12,000",
+        "額外「獎賞錢」每階段上限 $225，整個推廣期合共最多 $450",
+        "須於簽賬前登記，登記前的簽賬不計",
+        "須為香港以外地區以港幣以外貨幣簽賬"
+      ],
+      "conditions_en": [
+        "Net eligible overseas spending of HK$12,000 or more in each phase (July–September, October–December)",
+        "Extra RewardCash capped at $225 per phase, up to $450 in total for the whole promotion period",
+        "Register before spending; spending before registration does not count",
+        "Transactions must be made outside Hong Kong in a currency other than HKD"
+      ],
+      "start": "2026-07-01",
+      "expiry": "2026-12-31",
+      "url": "https://www.redhotoffers.hsbc.com.hk/media/113388652/EN_TC_2026-EM-Overseas-Promopage.pdf",
+      "verifiedOn": "2026-12-15"
     }
   ]
 }
