@@ -2,6 +2,34 @@
   "_說明": "市場解讀清單。每兩星期：① 把 PDF 放入 content/updates/（檔名用英文或數字，例如 2026-11-02.pdf）；② 喺下面 posts 最頂加一項。status：published（公開）或 draft（草稿）。highlights 係 3–5 句重點，會直接寫入網頁俾搜尋引擎同讀者睇（建議填寫，唔填都得）。部署時會自動生成 /updates/<id>/ 頁面。 英文版：每期加 title_en、summary_en、highlights_en（同 highlights 一樣多句）、period_en。有英文 PDF 就加 file_en（例如 /content/updates/2026-11-17-en.pdf），英文頁先會連去英文檔；冇 file_en 嘅舊期，英文頁繼續用 file 嘅中文 PDF。",
   "posts": [
     {
+      "id": "2026-12-16",
+      "date": "2026-12-16",
+      "dataAsOf": "2026-12-15",
+      "period": "2026-12-01 至 2026-12-15",
+      "period_en": "1–15 December 2026",
+      "title": "雙週市場快訊（第 5 期）：美國加息、AI 股再受壓、油價跌至四個月低",
+      "title_en": "Bi-weekly market update (Issue 5): US rate hike, AI stocks under pressure, oil at a four-month low",
+      "summary": "聯儲局 12 月 9 日加息 0.25 厘至 4.00%–4.25%，香港跟加，滙豐最優惠利率加至 5.125 厘。AI 股再受壓，輝達跌至 2025 年 5 月以來低位。兩週計標普 -6.1%、納指 -5.6%、恒指 -3.4%；布蘭特跌至 83.17 美元。數據截至 12 月 15 日已完成收市，香港時間 12 月 16 日上午截稿。",
+      "summary_en": "The Fed raised rates by 0.25 point to 4.00%–4.25% on 9 December; Hong Kong followed and HSBC's prime rate rose to 5.125%. AI stocks came under pressure again, with Nvidia at its lowest since May 2025. Over the two weeks the S&P 500 fell 6.1%, the Nasdaq 5.6% and the Hang Seng 3.4%; Brent fell to $83.17. Figures use completed closes on 15 December, cut off on the morning of 16 December Hong Kong time.",
+      "file": "/content/updates/2026-12-16.pdf",
+      "file_en": "/content/updates/2026-12-16-en.pdf",
+      "status": "published",
+      "highlights": [
+        "美國加息：聯儲局 12 月 9 日 12 票對 0 票加息 0.25 厘至 4.00%–4.25%，官員預計 2027 年再加兩次；香港金管局同日跟加，滙豐最優惠利率 12 月 11 日起加至 5.125 厘。",
+        "就業意外轉弱：11 月非農職位減少 6,000 個（預期增加 9 萬），失業率 4.0%；11 月消費物價按月跌 0.1%、按年 3.7%。",
+        "AI 股再受壓：輝達 12 月 14 日跌 3.1% 收 123.62 美元，係 2025 年 5 月以來最低收市；15 日道指同納指今年升幅蒸發。",
+        "兩週計標普 -6.1%、道指 -6.1%、納指 -5.6%、恒指 -3.4%、日經 -3.1%、歐洲 Stoxx 600 -1.4%、上證 -1.3%。",
+        "布蘭特 12 月 15 日結算 83.17 美元，兩週跌 13.1%，係 8 月初以來最低。市場數據截至 12 月 15 日已完成收市（香港時間 12 月 16 日上午截稿）。"
+      ],
+      "highlights_en": [
+        "US rate hike: on 9 December the Fed voted 12–0 to raise rates by 0.25 point to 4.00%–4.25%, and officials expect two more hikes in 2027. The HKMA followed the same day, and HSBC's prime rate rose to 5.125% from 11 December.",
+        "Jobs unexpectedly weak: US payrolls fell by 6,000 in November (forecast +90,000) and unemployment was 4.0%. Consumer prices fell 0.1% on the month and rose 3.7% on the year.",
+        "AI stocks under pressure: Nvidia fell 3.1% to close at $123.62 on 14 December, its lowest close since May 2025. On the 15th the Dow and the Nasdaq turned negative for 2026.",
+        "Over the two weeks the S&P 500 fell 6.1%, the Dow 6.1%, the Nasdaq 5.6%, the Hang Seng 3.4%, the Nikkei 3.1%, the Stoxx 600 1.4% and Shanghai 1.3%.",
+        "Brent settled at $83.17 on 15 December, down 13.1% over two weeks and its lowest since early August. Figures use completed closes on 15 December 2026, cut off on the morning of 16 December, Hong Kong time."
+      ]
+    },
+    {
       "id": "2026-12-01",
       "date": "2026-12-01",
       "dataAsOf": "2026-11-30",
