@@ -1,0 +1,74 @@
+{
+  "cards": [
+    {
+      "type": "cover", "art": "down",
+      "title": { "zh": "加息加 AI 憂慮，美股跌", "en": "Rate hike and AI worries hit US stocks" },
+      "text": { "zh": "12 月 1 日至 15 日：美股兩週跌約 6%。", "en": "1–15 December: US stocks fell about 6% in two weeks." },
+      "stats": [
+        { "value": "-6.1%", "dir": "down", "label": { "zh": "標普兩週", "en": "S&P 500, two weeks" } },
+        { "value": "-3.4%", "dir": "down", "label": { "zh": "恒指兩週", "en": "Hang Seng, two weeks" } }
+      ]
+    },
+    {
+      "type": "bars",
+      "title": { "zh": "兩週計，邊個跌得少？", "en": "Who fell the least?" },
+      "rows": [
+        { "name": { "zh": "上證綜指", "en": "Shanghai Composite" }, "pct": -1.3 },
+        { "name": { "zh": "歐洲 Stoxx 600", "en": "Stoxx Europe 600" }, "pct": -1.4 },
+        { "name": { "zh": "恒生科技", "en": "Hang Seng Tech" }, "pct": -2.0 },
+        { "name": { "zh": "日經 225", "en": "Nikkei 225" }, "pct": -3.1 },
+        { "name": { "zh": "恒生指數", "en": "Hang Seng Index" }, "pct": -3.4 },
+        { "name": { "zh": "納斯達克", "en": "Nasdaq" }, "pct": -5.6 },
+        { "name": { "zh": "道瓊斯", "en": "Dow Jones" }, "pct": -6.1 },
+        { "name": { "zh": "標普 500", "en": "S&P 500" }, "pct": -6.1 }
+      ],
+      "note": { "zh": "11 月 30 日收市對 12 月 15 日收市", "en": "Close on 30 November to close on 15 December" }
+    },
+    {
+      "type": "story", "art": "bankup",
+      "title": { "zh": "加息之後仲有排加", "en": "A hike now, more to come" },
+      "stats": [
+        { "value": "+0.25 厘", "value_en": "+0.25 pt", "dir": "flat", "label": { "zh": "聯儲局 12/9", "en": "Fed on 9 Dec" } },
+        { "value": "5.125%", "dir": "flat", "label": { "zh": "滙豐最優惠利率", "en": "HSBC prime rate" } }
+      ],
+      "text": { "zh": "美國加至 4.00% 至 4.25%，官員預計明年再加兩次。香港跟加。", "en": "The US moved to 4.00%–4.25% and officials expect two more hikes next year. Hong Kong followed." },
+      "you": { "zh": "有供樓或者借錢，要預咗利息可能再上。", "en": "If you have a mortgage or loan, plan for rates to rise again." }
+    },
+    {
+      "type": "story", "art": "chipdown",
+      "title": { "zh": "AI 股再受壓", "en": "AI stocks under pressure again" },
+      "stats": [
+        { "value": "-3.1%", "dir": "down", "label": { "zh": "輝達 12/14 單日", "en": "Nvidia on 14 Dec" } },
+        { "value": "-5.6%", "dir": "down", "label": { "zh": "納指兩週", "en": "Nasdaq, two weeks" } }
+      ],
+      "text": { "zh": "輝達收市跌至 2025 年 5 月以來最低；15 日道指同納指今年升幅蒸發。", "en": "Nvidia closed at its lowest since May 2025. On the 15th the Dow and the Nasdaq turned negative for 2026." },
+      "you": { "zh": "熱門題材可以好快回落，唔好全押一間公司。", "en": "Hot themes can fall fast. Don't bet everything on one company." }
+    },
+    {
+      "type": "story", "art": "oildown",
+      "title": { "zh": "油價跌到四個月低", "en": "Oil falls to a four-month low" },
+      "stats": [
+        { "value": "$83.17", "dir": "down", "label": { "zh": "布蘭特 12/15", "en": "Brent on 15 Dec" } },
+        { "value": "-13.1%", "dir": "down", "label": { "zh": "布蘭特兩週", "en": "Brent, two weeks" } }
+      ],
+      "text": { "zh": "市場擔心明年供應過剩，蓋過中東航運風險。", "en": "Worries about a supply glut next year outweighed Middle East shipping risks." },
+      "you": { "zh": "交通開支或者慢慢減輕，但油價可以好快掉頭。", "en": "Transport costs may ease, but oil prices can turn quickly." }
+    },
+    {
+      "type": "next",
+      "title": { "zh": "未來兩週留意咩？", "en": "What to watch next" },
+      "dates": [
+        { "date": { "zh": "12 月 17 日", "en": "17 Dec" }, "text": { "zh": "歐洲央行議息", "en": "European Central Bank decision" } },
+        { "date": { "zh": "12 月 18 日", "en": "18 Dec" }, "text": { "zh": "日本央行議息結果", "en": "Bank of Japan decision" } },
+        { "date": { "zh": "12 月 23 日", "en": "23 Dec" }, "text": { "zh": "美國 11 月 PCE 通脹數字", "en": "US PCE inflation for November" } }
+      ],
+      "weather": [
+        { "kind": "sunny", "text": { "zh": "通脹回落、AI 憂慮降溫，股市喺低位反彈", "en": "Inflation cools, AI worries ease, and stocks bounce" } },
+        { "kind": "cloudy", "text": { "zh": "焦點轉去明年加幾多次，股價繼續上落", "en": "Focus turns to next year's hikes; prices keep swinging" } },
+        { "kind": "rainy", "text": { "zh": "通脹再升或者 AI 融資問題擴大，股市再跌", "en": "Inflation rises again or AI funding worries spread" } }
+      ],
+      "note": { "zh": "以上係可能出現嘅情景，唔係預測，亦唔係保證。", "en": "These are possible scenarios, not forecasts or guarantees." },
+      "you": { "zh": "先檢查貸款用 P 定 H 計，再留好備用金。", "en": "Check whether your loans use P or HIBOR, then keep an emergency fund." }
+    }
+  ]
+}
