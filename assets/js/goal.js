@@ -9,8 +9,12 @@ const $ = id => document.getElementById(id);
 const els = { target: $('target'), savings: $('savings'), monthly: $('monthly'), years: $('years') };
 [els.target, els.savings, els.monthly].forEach(moneyInput);
 
-const COLORS = ['#C9BBA0', '#8C7F6E', '#4F6B3A', '#231F1C'];
-const DELAY = '#B98327';
+// 4 個回報率：顏色 + 線形都唔同（手機細芒都分得清）
+const COLORS = ['#2F6FB0', '#2E8B57', '#7B4FA6', '#D9822B'];
+const DASHES = [[2, 4], [], [9, 5], [16, 5]];
+const DELAY = '#231F1C';
+const DELAY_DASH = [10, 4, 2, 4];
+const hiddenLines = new Set();   // 訪客收埋咗嘅線（按次序：4 個回報率、遲開始、目標）
 const MAX_MONTHS = 50 * 12;
 
 let mode = 'time';
@@ -187,18 +191,36 @@ function update() {
   if (touched) saveGoal();
 }
 
+// 增長曲線上面嘅開關掣：每個掣有條細線示範顏色同線形，撳一下收埋／顯示嗰條線
+function renderLineToggles(datasets) {
+  const box = $('line-toggles'); if (!box) return;
+  box.innerHTML = datasets.map((d, i) => {
+    const dash = (d.borderDash || []).join(' ');
+    return `<button type="button" class="chip line-chip" data-i="${i}" aria-pressed="${!hiddenLines.has(i)}">`
+      + `<svg width="28" height="8" aria-hidden="true"><line x1="1" y1="4" x2="27" y2="4" stroke="${d.borderColor}" stroke-width="3" stroke-dasharray="${dash}" stroke-linecap="round"/></svg>`
+      + `${esc(d.label)}</button>`;
+  }).join('');
+}
+$('line-toggles')?.addEventListener('click', e => {
+  const b = e.target.closest('.line-chip'); if (!b || !chart) return;
+  const i = +b.dataset.i, on = hiddenLines.has(i);
+  on ? hiddenLines.delete(i) : hiddenLines.add(i);
+  chart.setDatasetVisibility(i, on); chart.update();
+  b.setAttribute('aria-pressed', String(on));
+});
+
 function drawChart(rs, years, target, fn, lateFn, fr) {
   const labels = Array.from({ length: years + 1 }, (_, y) => `${y}`);
   const datasets = rs.map((r, i) => ({
     label: `${pctLabel(r)}`,
     data: labels.map((_, y) => Math.round(fn(r, y * 12))),
-    borderColor: COLORS[i], backgroundColor: COLORS[i],
-    borderWidth: i === focusIdx ? 3.5 : 2, pointRadius: 0, tension: .25,
+    borderColor: COLORS[i], backgroundColor: COLORS[i], borderDash: DASHES[i],
+    borderWidth: i === focusIdx ? 4 : 2.5, pointRadius: 0, tension: .25,
   }));
   datasets.push({
     label: t(`遲 ${delayY} 年開始（${pctLabel(fr)}）`, `Start ${delayY} yr${delayY > 1 ? 's' : ''} later (${pctLabel(fr)})`),
     data: labels.map((_, y) => { const v = lateFn(y * 12); return v == null ? null : Math.round(v); }),
-    borderColor: DELAY, backgroundColor: DELAY, borderDash: [6, 5], borderWidth: 2.5, pointRadius: 0, tension: .25,
+    borderColor: DELAY, backgroundColor: DELAY, borderDash: DELAY_DASH, borderWidth: 2.5, pointRadius: 0, tension: .25,
   });
   datasets.push({
     label: t('目標', 'Target'), data: labels.map(() => target), borderColor: '#B5361F', backgroundColor: '#B5361F',
@@ -211,7 +233,7 @@ function drawChart(rs, years, target, fn, lateFn, fr) {
       responsive: true, maintainAspectRatio: false, animation: false,
       interaction: { mode: 'index', intersect: false },
       plugins: {
-        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 12 }, color: '#231F1C' } },
+        legend: { display: false },   // 用上面嘅開關掣代替（手機易撳啲）
         tooltip: { callbacks: { title: it => t(`第 ${it[0].label} 年`, `Year ${it[0].label}`), label: c => `${c.dataset.label}${t('：', ': ')}${money(c.parsed.y)}` } },
       },
       scales: {
@@ -220,6 +242,8 @@ function drawChart(rs, years, target, fn, lateFn, fr) {
       },
     },
   };
+  datasets.forEach((d, i) => { d.hidden = hiddenLines.has(i); });
+  renderLineToggles(datasets);
   if (!window.Chart) return;
   if (chart) { chart.data = cfg.data; chart.update(); } else chart = new Chart($('chart'), cfg);
 }

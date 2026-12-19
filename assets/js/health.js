@@ -29,7 +29,7 @@ const QUESTIONS = [
   { key: 'saving', type: 'money', title: t('每月實際儲到幾多？', 'How much do you actually save each month?'),
     hint: t('包括轉去儲蓄戶口、定期投資嘅錢。', 'Including transfers to savings and regular investing.') },
   { key: 'medical', type: 'choice', title: t('你有冇醫療保障？', 'Do you have medical cover?'),
-    options: [[0, t('完全冇', 'None at all')], [1, t('只有公司醫療', 'Only through my employer')], [2, t('有自己嘅醫療保障', 'Yes, my own medical cover')]] },
+    options: [[0, t('完全冇', 'None at all')], [1, t('只有公司醫療', 'Only through my employer')], [2, t('有自己嘅醫療保障', 'Yes, my own medical cover')], [3, t('公司醫療同自己嘅都有', 'Both employer and my own cover')]] },
   { key: 'lifeCI', type: 'choice', title: t('有冇危疾或人壽保障？', 'Do you have critical illness or life cover?'),
     hint: t('萬一有事，有冇錢頂住收入損失或者照顧屋企人。', 'If something happened, would there be money to replace your income or look after your family?'),
     options: [[0, t('冇', 'No')], [1, t('有，但唔肯定夠唔夠', "Yes, but I'm not sure it's enough")], [2, t('有，近兩年檢視過', 'Yes, reviewed in the last two years')]] },
@@ -205,6 +205,9 @@ function tipsFor(r, a) {
     protection: r.dims.protection >= 100
       ? tt('你已經有醫療同危疾／人壽保障。建議每一兩年，或者人生有大轉變（例如結婚、生仔、轉工）時，檢視一次保障範圍同金額。',
         'You already have medical and critical illness or life cover. Review it every year or two, or after big life changes like marriage, a new baby or a new job.')
+      : a.medical >= 2
+        ? tt('醫療保障你已經有，下一步可以睇下危疾或者人壽保障夠唔夠：萬一有事，有冇錢頂住收入損失同照顧屋企人。',
+          'You already have your own medical cover. Next, check whether your critical illness or life cover is enough to replace lost income and look after your family if something happens.')
       : a.medical === 1
         ? tt('只靠公司醫療嘅話，轉工、失業或者退休後就可能出現保障空檔。可以先了解下自己而家嘅保障範圍同上限，睇下有冇缺口。',
           'If you rely only on employer medical cover, there can be a gap when you change jobs, lose your job or retire. Start by checking what your current cover includes and its limits.')
@@ -328,10 +331,10 @@ $('share-btn').addEventListener('click', () => {
         ctx.fillText(DIM_LABELS[k], x + dx * 6, y + (dy < -0.5 ? -8 : dy > 0.5 ? 34 : 11));
       });
       ctx.textAlign = 'center';
-      // 分項
+      // 分項：按分數由高到低排，一眼睇到強項同弱項
       let y = cy + R + 100;
       ctx.font = `600 32px ${FONT}`;
-      keys.forEach(k => {
+      [...keys].sort((a, b) => r.dims[b] - r.dims[a]).forEach(k => {
         ctx.textAlign = 'left'; ctx.fillStyle = C.ink2; ctx.fillText(DIM_LABELS[k], box.x, y);
         ctx.fillStyle = C.paper2; ctx.fillRect(box.x + 290, y - 24, box.w - 400, 20);
         ctx.fillStyle = C.matcha; ctx.fillRect(box.x + 290, y - 24, (box.w - 400) * r.dims[k] / 100, 20);

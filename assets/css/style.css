@@ -833,3 +833,9 @@ ul.mc-bars b { text-align: right; font-variant-numeric: tabular-nums; }
 /* 手機版左上角：網站名同身份兩行合埋啲 */
 @media (max-width: 759px) { .brand > span:not(.seal) { line-height: 1.2; } .brand small { display: block; line-height: 1.25; margin-top: 1px; } .brand > span:not(.seal) > br { display: none; } }
 .toggle + .btn { margin-top: 10px; }
+/* 目標計算增長曲線：線條開關掣（關咗會變淡） */
+.line-toggles { margin-bottom: 10px; }
+.line-chip { display: inline-flex; align-items: center; gap: 6px; }
+.line-chip[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
+.line-chip svg { flex: none; }
+.line-chip[aria-pressed="true"] { background: var(--card); color: var(--ink); border-color: var(--ink-2); }
