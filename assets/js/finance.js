@@ -91,7 +91,7 @@ const clamp = (x, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, x));
 
 /**
  * a: { income, expenses, cash, debt, revolving: 'no'|'sometimes'|'yes',
- *      saving, medical: 0|1|2, lifeCI: 0|1|2, invest: 0|1|2, budget: 0|1|2 }
+ *      saving, medical: 0|1|2|3, lifeCI: 0|1|2, invest: 0|1|2, budget: 0|1|2 }
  */
 export function healthScores(a) {
   const income = Math.max(0, a.income || 0);
@@ -113,7 +113,7 @@ export function healthScores(a) {
   debt = clamp(debt);
 
   // 4. 基本保障：醫療 50 + 危疾／人壽 50
-  const protection = clamp((a.medical || 0) * 25 + (a.lifeCI || 0) * 25);
+  const protection = clamp(Math.min(a.medical || 0, 2) * 25 + (a.lifeCI || 0) * 25);   // medical 3 =公司＋自己都有，同 2 一樣計
 
   // 5. 增值習慣：定期投資／退休儲蓄 50 + 記帳預算 50
   const habits = clamp((a.invest || 0) * 25 + (a.budget || 0) * 25);
