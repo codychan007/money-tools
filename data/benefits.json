@@ -1,7 +1,7 @@
 {
   "_說明": "福利檢查（/deals/ 嘅「福利檢查」分頁）。每項福利嘅文字（中英）、金額同官方連結喺 items；用嚟判斷資格嘅數字喺 tables（按住戶人數排：第 1 個 = 1 人）。每 3 個月由 Claude 定時任務按 scripts/benefits-quarterly-prompt.md 核對官方來源更新。改完請執行 python scripts/validate_benefits.py。判斷規則喺 assets/js/benefits.js，數字改咗唔使改程式。",
-  "reviewedOn": "2026-11-18",
-  "reviewBy": "2027-02-28",
+  "reviewedOn": "2027-01-01",
+  "reviewBy": "2027-05-31",
   "tables": {
     "prh": {
       "income": [13230, 20680, 25870, 32020, 40150, 46620, 51400, 57470, 63380, 69150],
@@ -58,7 +58,7 @@
       "notes": { "zh": "開課時要年滿 18 歲，2022 年 8 月起開課嘅課程唔設年齡上限；同一課程唔可以同時獲其他公帑資助。", "en": "You must be 18 when the course starts; no upper age limit for courses from August 2022. The same course can't also receive other public funding." },
       "url": { "zh": "https://www.wfsfaa.gov.hk/tc/ce/cef/eligibility.php", "en": "https://www.wfsfaa.gov.hk/en/ce/cef/eligibility.php" },
       "source": { "zh": "在職家庭及學生資助事務處：持續進修基金", "en": "WFSFAA: Continuing Education Fund" },
-      "asOf": "2026-11-18"
+      "asOf": "2027-01-01"
     },
     {
       "id": "erb", "group": "work",
@@ -69,7 +69,7 @@
       "notes": { "zh": "就業掛鈎課程為失業嘅香港永久性居民等而設；各課程有自己嘅入學要求。", "en": "Placement-tied courses are for unemployed permanent residents and some other residents; each course has its own entry requirements." },
       "url": { "zh": "https://www.erb.org/tc/training-courses/erb-courses/overview", "en": "https://www.erb.org/en/training-courses/erb-courses/overview" },
       "source": { "zh": "僱員再培訓局：課程簡介", "en": "ERB: course overview" },
-      "asOf": "2026-11-18"
+      "asOf": "2027-01-01"
     },
     {
       "id": "yes", "group": "work",
@@ -80,18 +80,18 @@
       "notes": null,
       "url": { "zh": "https://www.yes.labour.gov.hk/Employers/Employer/Index?c=zh-hk", "en": "https://www.yes.labour.gov.hk/Employers/Employer/Index?c=en-us" },
       "source": { "zh": "勞工處：展翅青年就業計劃", "en": "Labour Department: YETP" },
-      "asOf": "2026-11-18"
+      "asOf": "2027-01-01"
     },
     {
       "id": "gbayes", "group": "work",
       "name": { "zh": "大灣區青年就業計劃", "en": "Greater Bay Area Youth Employment Scheme" },
       "summary": { "zh": "18 至 29 歲、持副學位或以上學歷嘅青年，可以應徵企業喺大灣區內地城市嘅職位。", "en": "Young people aged 18 to 29 with sub-degree education or above can apply for jobs with companies in Mainland GBA cities." },
       "amount": { "zh": "學士或以上學歷月薪不低於 $18,000；副學位按市場薪酬", "en": "Monthly salary at least $18,000 for degree holders; market pay for sub-degree holders" },
-      "apply": { "zh": "喺勞工處「互動就業服務」大灣區青年就業計劃專頁應徵職位。本屆招聘期至 2026 年 12 月 31 日。", "en": "Apply for jobs on the Labour Department Interactive Employment Service GBA page. The current round runs until 31 December 2026." },
+      "apply": { "zh": "喺勞工處「互動就業服務」大灣區青年就業計劃專頁應徵職位。2026 年計劃已結束，下一屆計劃預定 2027 年 1 月 4 日推出，詳情留意勞工處公布。", "en": "Apply for jobs on the Labour Department Interactive Employment Service GBA page. The 2026 scheme has ended; the next scheme is scheduled to launch on 4 January 2027, so watch for Labour Department announcements." },
       "notes": null,
       "url": { "zh": "https://www1.jobs.gov.hk/0/tc/information/gbayes/", "en": "https://www1.jobs.gov.hk/0/en/information/gbayes/" },
       "source": { "zh": "勞工處：大灣區青年就業計劃", "en": "Labour Department: GBA Youth Employment Scheme" },
-      "asOf": "2026-11-18"
+      "asOf": "2027-01-01"
     },
     {
       "id": "loan", "group": "work",
@@ -102,7 +102,7 @@
       "notes": { "zh": "申請時貸款帳戶唔可以拖欠超過一期季度還款（或連續五期月供）。", "en": "Your loan account must not be more than one quarterly (or five monthly) instalments in arrears." },
       "url": { "zh": "https://www.wfsfaa.gov.hk/tc/resources/loanrepayment/difficulties/deferment.htm", "en": "https://www.wfsfaa.gov.hk/en/resources/loanrepayment/difficulties/deferment.htm" },
       "source": { "zh": "學生資助處：延期還款", "en": "Student Finance Office: deferment" },
-      "asOf": "2026-11-18"
+      "asOf": "2027-01-01"
     },
     {
       "id": "postsec", "group": "work",
@@ -113,7 +113,7 @@
       "notes": { "zh": "要有香港居留權，或者課程開始前本人或家庭已連續住港滿 3 年。免入息審查貸款由發放日起計利息（讀書期間都計）。", "en": "You need right of abode, or you or your family must have lived in Hong Kong for 3 continuous years before the course starts. Non-means-tested loans charge interest from the day they are paid, including while you study." },
       "url": { "zh": "https://www.wfsfaa.gov.hk/tc/sfo/postsecondary/tsfs/overview.php", "en": "https://www.wfsfaa.gov.hk/en/sfo/postsecondary/tsfs/overview.php" },
       "source": { "zh": "學生資助處：專上程度學生資助（TSFS、FASP、NLSPS）", "en": "Student Finance Office: post-secondary student finance (TSFS, FASP, NLSPS)" },
-      "asOf": "2026-11-18"
+      "asOf": "2027-01-01"
     },
     {
       "id": "prh", "group": "housing",
@@ -124,7 +124,7 @@
       "notes": { "zh": "非長者一人申請以「配額及計分制」編配，輪候時間較長。強積金法定供款可以喺入息扣除。", "en": "Non-elderly one-person applicants are allocated under the Quota and Points System, with longer waits. Mandatory MPF contributions can be deducted from income." },
       "url": { "zh": "https://www.housingauthority.gov.hk/tc/flat-application/income-and-asset-limits/index.html", "en": "https://www.housingauthority.gov.hk/en/flat-application/income-and-asset-limits/index.html" },
       "source": { "zh": "房屋委員會：入息及資產限額（2026 年 4 月 1 日起）", "en": "Housing Authority: income and asset limits (from 1 April 2026)" },
-      "asOf": "2026-11-18"
+      "asOf": "2027-01-01"
     },
     {
       "id": "lph", "group": "housing",
@@ -135,7 +135,7 @@
       "notes": { "zh": "公屋申請正處於凍結或暫緩階段嘅，要等完結先可以申請。", "en": "If your PRH application is frozen or suspended, wait until that ends." },
       "url": { "zh": "https://www.hb.gov.hk/tc/policy/housing/policy/light_public_housing/index.html", "en": "https://www.hb.gov.hk/eng/policy/housing/policy/light_public_housing/index.html" },
       "source": { "zh": "房屋局：簡約公屋", "en": "Housing Bureau: Light Public Housing" },
-      "asOf": "2026-11-18"
+      "asOf": "2027-01-01"
     },
     {
       "id": "hos", "group": "housing",
@@ -146,7 +146,7 @@
       "notes": null,
       "url": { "zh": "https://www.housingauthority.gov.hk/tc/home-ownership/hos-flats/eligibility/index.html", "en": "https://www.housingauthority.gov.hk/en/home-ownership/hos-flats/eligibility/index.html" },
       "source": { "zh": "房屋委員會：居屋資格準則", "en": "Housing Authority: HOS eligibility" },
-      "asOf": "2026-11-18"
+      "asOf": "2027-01-01"
     },
     {
       "id": "wsm", "group": "housing",
@@ -157,7 +157,7 @@
       "notes": { "zh": "「青年計劃（白居二）」：申請截止時年滿 18 歲，而申請開始時未滿 40 歲；成功嘅青年申請者要做業主或聯名業主。", "en": "Youth Scheme (WSM): you must be 18 by the closing date and under 40 on the opening date, and must be an owner or joint owner of the flat you buy." },
       "url": { "zh": "https://www.housingauthority.gov.hk/tc/home-ownership/hos-secondary-market/sms-white-form/index.html", "en": "https://www.housingauthority.gov.hk/en/home-ownership/hos-secondary-market/sms-white-form/index.html" },
       "source": { "zh": "房屋委員會：白表居屋第二市場計劃", "en": "Housing Authority: White Form Secondary Market Scheme" },
-      "asOf": "2026-11-18"
+      "asOf": "2027-01-01"
     },
     {
       "id": "greenform", "group": "housing",
@@ -168,7 +168,7 @@
       "notes": null,
       "url": { "zh": "https://www.housingauthority.gov.hk/tc/home-ownership/hos-flats/eligibility/index.html", "en": "https://www.housingauthority.gov.hk/en/home-ownership/hos-flats/eligibility/index.html" },
       "source": { "zh": "房屋委員會：居屋資格準則", "en": "Housing Authority: HOS eligibility" },
-      "asOf": "2026-11-18"
+      "asOf": "2027-01-01"
     },
     {
       "id": "familyPriority", "group": "housing",
@@ -179,7 +179,7 @@
       "notes": { "zh": "嬰兒要喺 2023 年 10 月 25 日或之後出生；居屋／綠置居計嬰兒 3 歲或以下，或家庭成員已懷孕滿 16 週。「天倫樂」要同長者同住或入住就近單位並照顧佢。2026 年施政報告：由下一期居屋起，有新生嬰兒嘅白表家庭最高按揭成數提升至 95%。", "en": "The baby must be born on or after 25 October 2023; for HOS/GSH the child must be 3 or under, or a family member at least 16 weeks pregnant. Under the Harmonious Families scheme you must live with, or near, and care for the elderly person. 2026 Policy Address: from the next HOS sale, White Form families with a newborn can borrow up to 95%." },
       "url": { "zh": "https://www.housingauthority.gov.hk/tc/flat-application/families-with-newborns-allocation-priority-scheme/index.html", "en": "https://www.housingauthority.gov.hk/en/flat-application/families-with-newborns-allocation-priority-scheme/index.html" },
       "source": { "zh": "房屋委員會：「家有初生」及「天倫樂」優先配屋計劃、居屋 2025 一般資料", "en": "Housing Authority: Families with Newborns and Harmonious Families priority schemes; HOS 2025 general information" },
-      "asOf": "2026-11-18"
+      "asOf": "2027-01-01"
     },
     {
       "id": "youthHostel", "group": "housing",
@@ -190,7 +190,7 @@
       "notes": { "zh": "全日制學生唔合資格；唔可以擁有香港住宅物業。入息及資產限額每年調整，一人申請約為每月 $29,200 及 $404,000，以各宿舍公布為準。", "en": "Full-time students aren't eligible, and you can't own residential property in Hong Kong. Limits change yearly, about $29,200 a month income and $404,000 assets for one person; each hostel's announcement prevails." },
       "url": { "zh": "https://www.hyab.gov.hk/tc/policy_responsibilities/Social_Harmony_and_Civic_Education/youth_hostel_scheme.htm", "en": "https://www.hyab.gov.hk/en/policy_responsibilities/Social_Harmony_and_Civic_Education/youth_hostel_scheme.htm" },
       "source": { "zh": "民政及青年事務局：青年宿舍計劃；審計署報告（2026 年 3 月）", "en": "Home and Youth Affairs Bureau: Youth Hostel Scheme; Audit Commission report (March 2026)" },
-      "asOf": "2026-11-18"
+      "asOf": "2027-01-01"
     },
     {
       "id": "wfa", "group": "living",
@@ -201,7 +201,7 @@
       "notes": { "zh": "非單親住戶每月合共工時要 144 小時或以上；單親住戶 36 小時或以上。", "en": "Non-single-parent households need 144+ working hours a month in total; single-parent households 36+." },
       "url": { "zh": "https://www.wfsfaa.gov.hk/tc/wfao/wfas/eligibility.php", "en": "https://www.wfsfaa.gov.hk/en/wfao/wfas/eligibility.php" },
       "source": { "zh": "在職家庭及學生資助事務處：職津申請資格及津貼金額", "en": "WFSFAA: WFA eligibility and amounts" },
-      "asOf": "2026-11-18"
+      "asOf": "2027-01-01"
     },
     {
       "id": "ptfss", "group": "living",
@@ -212,7 +212,7 @@
       "notes": null,
       "url": { "zh": "https://www.ptfss.gov.hk/zh-hk/home.html", "en": "https://www.ptfss.gov.hk/en-hk/home.html" },
       "source": { "zh": "運輸署：公共交通費用補貼計劃", "en": "Transport Department: PTFSS" },
-      "asOf": "2026-11-18"
+      "asOf": "2027-01-01"
     },
     {
       "id": "cssa", "group": "living",
@@ -223,7 +223,7 @@
       "notes": { "zh": "申請人一般要成為香港居民最少一年。15 至 59 歲健全人士要積極求職，或每月工作不少於 120 小時並有不少於 $2,725 收入。", "en": "Applicants usually need one year of Hong Kong residence. Able-bodied people aged 15 to 59 must look for work, or work 120+ hours a month earning at least $2,725." },
       "url": { "zh": "https://www.swd.gov.hk/tc/pubsvc/socsecu/cssa_limit_amt/cssa_ass_limit/index.html", "en": "https://www.swd.gov.hk/en/pubsvc/socsecu/cssa_limit_amt/cssa_ass_limit/index.html" },
       "source": { "zh": "社會福利署：綜援資產限額（2026 年 2 月 1 日起）", "en": "SWD: CSSA asset limits (from 1 February 2026)" },
-      "asOf": "2026-11-18"
+      "asOf": "2027-01-01"
     },
     {
       "id": "haWaiver", "group": "living",
@@ -234,7 +234,7 @@
       "notes": { "zh": "未婚、唔係受供養嘅成年病人當一人家庭計（唔計同住父母）。家中每有一名 65 歲或以上長者，資產上限加 $168,000。綜援受助人可以直接豁免收費。減免最長有效 18 個月。", "en": "An unmarried adult patient who is not a dependant is assessed as a one-person household (parents living with you are not counted). The asset limit rises by $168,000 for each household member aged 65+. CSSA recipients are exempt. A waiver lasts up to 18 months." },
       "url": { "zh": "https://www.ha.org.hk/haho/ho/cs/Fee_AM_IF_tc.pdf", "en": "https://www.ha.org.hk/haho/ho/cs/Fee_AM_IF_en.pdf" },
       "source": { "zh": "醫院管理局：醫療費用援助優化措施（2025 年 11 月）及經濟審查計算程式", "en": "Hospital Authority: enhanced medical fee assistance (November 2025) and financial assessment calculator" },
-      "asOf": "2026-11-18"
+      "asOf": "2027-01-01"
     },
     {
       "id": "carer", "group": "living",
@@ -245,18 +245,18 @@
       "notes": { "zh": "照顧者本身唔可以領取綜援、長者生活津貼或傷殘津貼；資產唔計算。", "en": "The carer can't receive CSSA, Old Age Living Allowance or Disability Allowance; assets aren't counted." },
       "url": { "zh": "https://www.swd.gov.hk/tc/pubsvc/elderly/cat_careersupp/allowanceforcarersoftheelderly/", "en": "https://www.swd.gov.hk/en/pubsvc/elderly/cat_careersupp/allowanceforcarersoftheelderly/" },
       "source": { "zh": "社會福利署：為低收入家庭護老者提供生活津貼計劃", "en": "SWD: Living Allowance for Low-income Carers of Elderly Persons" },
-      "asOf": "2026-11-18"
+      "asOf": "2027-01-01"
     },
     {
       "id": "newborn", "group": "family",
       "name": { "zh": "新生嬰兒獎勵金", "en": "Newborn Baby Bonus" },
       "summary": { "zh": "嬰兒喺香港出生，而申請時父母其中一方係香港永久性居民，可以獲發獎勵金。計劃已延續至 2029 年 10 月 24 日。", "en": "For babies born in Hong Kong where one parent is a permanent resident when applying. The scheme now runs to 24 October 2029." },
-      "amount": { "zh": "每名嬰兒 $20,000；2026 年 9 月 16 日或以後喺香港出生嘅第二名或之後子女建議增至 $30,000（有待立法會通過）", "en": "$20,000 per baby; proposed $30,000 for a second or later child born in Hong Kong on or after 16 September 2026 (subject to Legislative Council approval)" },
+      "amount": { "zh": "每名嬰兒 $20,000；2026 年 9 月 16 日至 2029 年 10 月 24 日喺香港出生嘅第二名或之後子女（以父母任何一方喺香港出生嘅子女計）為 $30,000", "en": "$20,000 per baby; $30,000 for a second or later child (counting the parent's children born in Hong Kong) born in Hong Kong from 16 September 2026 to 24 October 2029" },
       "apply": { "zh": "出生後 42 日內辦理出生登記時一併申請；逾期亦可喺出生起計 6 個月內申請。", "en": "Apply when registering the birth within 42 days, or within 6 months of birth." },
       "notes": null,
       "url": { "zh": "https://www.cso.gov.hk/newbornbabybonus/eng/index.htm", "en": "https://www.cso.gov.hk/newbornbabybonus/eng/index.htm" },
-      "source": { "zh": "政務司司長辦公室：新生嬰兒獎勵金；立法會文件（2026 年 9 月）", "en": "Chief Secretary for Administration's Office: Newborn Baby Bonus; LegCo paper (September 2026)" },
-      "asOf": "2026-11-18"
+      "source": { "zh": "政務司司長辦公室：新生嬰兒獎勵金", "en": "Chief Secretary for Administration's Office: Newborn Baby Bonus" },
+      "asOf": "2027-01-01"
     },
     {
       "id": "textbook", "group": "family",
@@ -267,7 +267,7 @@
       "notes": { "zh": "用「調整後家庭收入」計：全年入息 ÷（家庭人數 + 1）。", "en": "Uses adjusted family income: annual income ÷ (family size + 1)." },
       "url": { "zh": "https://www.wfsfaa.gov.hk/tc/sfo/primarysecondary/tt/amount.php", "en": "https://www.wfsfaa.gov.hk/en/sfo/primarysecondary/tt/amount.php" },
       "source": { "zh": "學生資助處：中、小學生資助計劃", "en": "Student Finance Office: primary and secondary student aid" },
-      "asOf": "2026-11-18"
+      "asOf": "2027-01-01"
     },
     {
       "id": "kcfrs", "group": "family",
@@ -278,7 +278,7 @@
       "notes": { "zh": "幼稚園要係參加「幼稚園教育計劃」嘅本地課程幼稚園；幼兒中心要係社署轄下全日制服務，仲要通過「社會需要」審查，半日制唔資助。「調整後家庭收入」= 全年入息 ÷（家庭人數 + 1）。", "en": "The kindergarten must offer a local curriculum under the Kindergarten Education Scheme; child care must be full-day at an SWD centre and also pass a social needs test (half-day isn't covered). Adjusted family income = annual income ÷ (family size + 1)." },
       "url": { "zh": "https://www.wfsfaa.gov.hk/tc/sfo/preprimary/kcfr/overview.php", "en": "https://www.wfsfaa.gov.hk/en/sfo/preprimary/kcfr/overview.php" },
       "source": { "zh": "學生資助處：幼稚園及幼兒中心學費減免計劃", "en": "Student Finance Office: Kindergarten and Child Care Centre Fee Remission Scheme" },
-      "asOf": "2026-11-18"
+      "asOf": "2027-01-01"
     },
     {
       "id": "fare2", "group": "parents",
@@ -289,7 +289,7 @@
       "notes": null,
       "url": { "zh": "https://www.td.gov.hk/tc/gov_public_transport_fare_concession/index.html", "en": "https://www.td.gov.hk/en/gov_public_transport_fare_concession/index.html" },
       "source": { "zh": "運輸署：政府長者及合資格殘疾人士公共交通票價優惠計劃", "en": "Transport Department: Government Public Transport Fare Concession Scheme" },
-      "asOf": "2026-11-18"
+      "asOf": "2027-01-01"
     },
     {
       "id": "hcv", "group": "parents",
@@ -300,7 +300,7 @@
       "notes": null,
       "url": { "zh": "https://www.hcv.gov.hk/tc/hcvs/background.html", "en": "https://www.hcv.gov.hk/en/hcvs/background.html" },
       "source": { "zh": "醫務衞生局：長者醫療券計劃", "en": "Health Bureau: Elderly Health Care Voucher Scheme" },
-      "asOf": "2026-11-18"
+      "asOf": "2027-01-01"
     },
     {
       "id": "oaa", "group": "parents",
@@ -311,7 +311,7 @@
       "notes": { "zh": "同一時間只可以領高齡津貼、長者生活津貼、傷殘津貼或綜援其中一項。", "en": "Only one of OAA, Old Age Living Allowance, Disability Allowance or CSSA can be received at a time." },
       "url": { "zh": "https://www.swd.gov.hk/tc/pubsvc/socsecu/ssallowance/ssa_amt/ssa_amt_all/index.html", "en": "https://www.swd.gov.hk/en/pubsvc/socsecu/ssallowance/ssa_amt/ssa_amt_all/index.html" },
       "source": { "zh": "社會福利署：公共福利金計劃各類津貼金額", "en": "SWD: Social Security Allowance rates" },
-      "asOf": "2026-11-18"
+      "asOf": "2027-01-01"
     },
     {
       "id": "oala", "group": "parents",
@@ -322,7 +322,7 @@
       "notes": { "zh": "長者生活津貼同高齡津貼唔可以同時領取。", "en": "OALA and OAA can't be received at the same time." },
       "url": { "zh": "https://www.swd.gov.hk/tc/pubsvc/socsecu/ssallowance/ssaec/ssaec_oala/ssaec_oala_limit/", "en": "https://www.swd.gov.hk/en/pubsvc/socsecu/ssallowance/ssaec/ssaec_oala/ssaec_oala_limit/" },
       "source": { "zh": "社會福利署：長者生活津貼入息及資產限額", "en": "SWD: OALA income and asset limits" },
-      "asOf": "2026-11-18"
+      "asOf": "2027-01-01"
     },
     {
       "id": "seniorCard", "group": "parents",
@@ -333,7 +333,7 @@
       "notes": null,
       "url": { "zh": "https://www.swd.gov.hk/tc/pubsvc/elderly/cat_commsupp/seniorciti/", "en": "https://www.swd.gov.hk/en/pubsvc/elderly/cat_commsupp/seniorciti/" },
       "source": { "zh": "社會福利署：長者咭計劃", "en": "SWD: Senior Citizen Card Scheme" },
-      "asOf": "2026-11-18"
+      "asOf": "2027-01-01"
     },
     {
       "id": "colonscreen", "group": "parents",
@@ -344,7 +344,7 @@
       "notes": { "zh": "有大腸癌徵狀、高風險因素，或者指定期限內做過篩查或檢查嘅人士唔適用。", "en": "Not for people with symptoms, high-risk factors, or recent screening or examination within the set period." },
       "url": { "zh": "https://www.colonscreen.gov.hk/tc/public/programme/who_may_enrol.html", "en": "https://www.colonscreen.gov.hk/en/public/programme/who_may_enrol.html" },
       "source": { "zh": "衞生署：大腸癌篩查計劃", "en": "Department of Health: Colorectal Cancer Screening Programme" },
-      "asOf": "2026-11-18"
+      "asOf": "2027-01-01"
     }
   ]
 }
