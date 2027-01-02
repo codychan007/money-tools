@@ -1,7 +1,7 @@
 {
   "_說明": "優惠回贈。每兩星期由自動程序（或人手）按官方條款更新。每項必須有 url（官方條款或官方網頁）同 verifiedOn（核實日期）。categories 只可用：dining 餐飲、online 網購、transport 交通、travel 旅遊、supermarket 超市。expiry 過咗會自動隱藏；null 代表官方未列明完結日期。改完請執行 python scripts/validate_deals.py 檢查。 英文版：每項要有 title_en、type_en、highlight_en、conditions_en（同 conditions 一樣多項）；rate 有中文字就要加 rate_en。",
-  "updatedOn": "2027-01-01",
-  "reviewBy": "2027-01-19",
+  "updatedOn": "2027-01-02",
+  "reviewBy": "2027-01-20",
   "categories": {
     "dining": "餐飲",
     "online": "網購",
@@ -66,7 +66,7 @@
       "start": "2026-09-01",
       "expiry": "2027-06-30",
       "url": "https://www1.citibank.com.hk/chinese/credit-cards/octopus-cards",
-      "verifiedOn": "2027-01-01"
+      "verifiedOn": "2027-01-02"
     },
     {
       "title": "滙豐信用卡：八達通自動增值",
@@ -195,7 +195,7 @@
       "start": null,
       "expiry": "2027-06-30",
       "url": "https://www.hangseng.com/zh-hk/personal/cards/products/mmpower-card/",
-      "verifiedOn": "2027-01-01"
+      "verifiedOn": "2027-01-02"
     },
     {
       "title": "富邦 iN ShopBack Visa 白金卡",
@@ -218,10 +218,10 @@
         "Extra points capped at 62,500 a month (about HK$250)",
         "Octopus, Alipay, WeChat Pay, Apple Pay, PayPal and similar excluded"
       ],
-      "start": "2026-06-29",
-      "expiry": null,
-      "url": "https://www.fubonbank.com.hk/tc/cards/credit-card-products/inshopbackcard.html",
-      "verifiedOn": "2027-01-01"
+      "start": "2027-01-01",
+      "expiry": "2027-06-30",
+      "url": "https://www.fubonbank.com.hk/resources/common/pdf/tncshopback.pdf",
+      "verifiedOn": "2027-01-02"
     },
     {
       "title": "Citi Cash Back 信用卡",
@@ -278,6 +278,415 @@
       "expiry": null,
       "url": "https://www.sc.com/hk/zh/credit-cards/simplycash/",
       "verifiedOn": "2027-01-01"
+    },
+    {
+      "title": "滙豐信用卡：最紅自主獎賞 2027",
+      "title_en": "HSBC credit cards: Red Hot Rewards of Your Choice 2027",
+      "type": "信用卡",
+      "type_en": "Credit card",
+      "categories": [
+        "dining",
+        "travel"
+      ],
+      "rate": "2.4%",
+      "highlight": "自選一個類別（例如本地餐飲或海外簽賬），合共 2.4%「獎賞錢」",
+      "highlight_en": "2.4% RewardCash in total on a category you choose, such as local dining or overseas spending",
+      "conditions": [
+        "要用 Reward+ App 登記，最遲 2027-10-31",
+        "額外獎賞只計全年首 HK$100,000 簽賬",
+        "五個類別揀定之後唔可以再改；酒席、酒店內食肆等不計"
+      ],
+      "conditions_en": [
+        "Register in the Reward+ app by 2027-10-31",
+        "Extra rewards apply to the first HK$100,000 of spending in the year",
+        "Your category allocation cannot be changed once set; banquets and restaurants inside hotels are among the exclusions"
+      ],
+      "start": "2027-01-01",
+      "expiry": "2027-12-31",
+      "url": "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
+      "verifiedOn": "2027-01-02"
+    },
+    {
+      "title": "滙豐 EveryMile 信用卡",
+      "title_en": "HSBC EveryMile Credit Card",
+      "type": "信用卡",
+      "type_en": "Credit card",
+      "categories": [
+        "transport",
+        "travel"
+      ],
+      "rate": "2.5%",
+      "highlight": "指定本地交通、跨境交通、旅遊服務同咖啡店 2.5%「獎賞錢」（HK$2 = 1 里）",
+      "highlight_en": "2.5% RewardCash (HK$2 = 1 mile) at designated local transport, cross-border transport, travel and coffee merchants",
+      "conditions": [
+        "只限指定商戶名單；其他簽賬 1%",
+        "年薪 HK$240,000 或以上",
+        "首年免年費；之後全年簽賬滿 HK$80,000 可豁免 HK$2,000 年費"
+      ],
+      "conditions_en": [
+        "Designated merchants only; 1% on other spending",
+        "Annual income of HK$240,000 or more",
+        "First-year fee waived; the HK$2,000 annual fee is then waived with HK$80,000 of spending in the year"
+      ],
+      "start": null,
+      "expiry": null,
+      "url": "https://www.hsbc.com.hk/zh-hk/credit-cards/products/everymile/",
+      "verifiedOn": "2027-01-02"
+    },
+    {
+      "title": "恒生 Travel+ Visa Signature 卡",
+      "title_en": "Hang Seng Travel+ Visa Signature Card",
+      "type": "信用卡",
+      "type_en": "Credit card",
+      "categories": [
+        "travel",
+        "dining"
+      ],
+      "rate": "高達 7%",
+      "rate_en": "Up to 7%",
+      "highlight": "日本、南韓、泰國、內地、澳門、台灣簽賬高達 7%；其他外幣簽賬同本地餐飲高達 5%",
+      "highlight_en": "Up to 7% in Japan, South Korea, Thailand, mainland China, Macau and Taiwan; up to 5% on other foreign currency spending and local dining",
+      "conditions": [
+        "要先登記，每月累積合資格簽賬滿 HK$6,000",
+        "每月最多 $500 +FUN Dollars",
+        "永久免年費"
+      ],
+      "conditions_en": [
+        "Registration required, with eligible spending of HK$6,000 a month",
+        "Capped at $500 +FUN Dollars a month",
+        "No annual fee"
+      ],
+      "start": null,
+      "expiry": "2027-06-30",
+      "url": "https://www.hangseng.com/zh-hk/personal/cards/products/travel-plus-card/",
+      "verifiedOn": "2027-01-02"
+    },
+    {
+      "title": "中銀 Visa 信用卡：狂賞派",
+      "title_en": "BOC Visa credit cards: local and online spending offer",
+      "type": "信用卡",
+      "type_en": "Credit card",
+      "categories": [
+        "dining",
+        "online"
+      ],
+      "rate": "高達 5%",
+      "rate_en": "Up to 5%",
+      "highlight": "餐飲、娛樂、機票酒店、電子產品、服飾等 7 類：星期日同公眾假期 5%，平日 2%",
+      "highlight_en": "7 categories including dining, entertainment, travel, electronics and fashion: 5% on Sundays and public holidays, 2% on other days",
+      "conditions": [
+        "要用 BoC Pay+ 或中銀香港 App 登記，名額首 60,000 名",
+        "實體店：單一簽賬滿 HK$500，而且每月累積滿 HK$5,000；網購冇最低簽賬",
+        "實體店每月最多 HK$420，網購每月最多 HK$260"
+      ],
+      "conditions_en": [
+        "Register in the BoC Pay+ or BOCHK app; first 60,000 registrants",
+        "In store: single transactions of HK$500 or more, totalling HK$5,000 a month; no minimum online",
+        "Capped at HK$420 a month in store and HK$260 a month online"
+      ],
+      "start": "2027-01-01",
+      "expiry": "2027-06-30",
+      "url": "https://www.bochk.com/dam/boccreditcard/ms_1h27v/TnC_MS_T_1H2027.pdf",
+      "verifiedOn": "2027-01-02"
+    },
+    {
+      "title": "中銀信用卡：狂賞飛",
+      "title_en": "BOC credit cards: overseas spending offer",
+      "type": "信用卡",
+      "type_en": "Credit card",
+      "categories": [
+        "travel"
+      ],
+      "rate": "高達 10%",
+      "rate_en": "Up to 10%",
+      "highlight": "內地同澳門餐飲、醫療、酒店、超市百貨 5%（銀聯雙幣卡 10%）；其他海外實體店 3%（銀聯雙幣卡 6%）",
+      "highlight_en": "5% on dining, medical, hotels and supermarkets/department stores in mainland China and Macau (10% with UnionPay dual currency cards); 3% in stores elsewhere overseas (6% with UnionPay dual currency cards)",
+      "conditions": [
+        "要用 BoC Pay+ 或中銀香港 App 登記，名額首 50,000 名",
+        "內地同澳門實體店每月累積滿 HK$2,000；其他海外實體店每月累積滿 HK$5,000",
+        "每月合共最多 HK$640"
+      ],
+      "conditions_en": [
+        "Register in the BoC Pay+ or BOCHK app; first 50,000 registrants",
+        "In-store spending of HK$2,000 a month in mainland China and Macau, or HK$5,000 a month elsewhere overseas",
+        "Capped at HK$640 a month in total"
+      ],
+      "start": "2027-01-01",
+      "expiry": "2027-06-30",
+      "url": "https://www.bochk.com/dam/boccreditcard/mf_1h27/TnC_Fly_T_1H2027.pdf",
+      "verifiedOn": "2027-01-02"
+    },
+    {
+      "title": "中銀崇光 Visa Signature 卡",
+      "title_en": "BOC SOGO Visa Signature Card",
+      "type": "信用卡",
+      "type_en": "Credit card",
+      "categories": [
+        "dining",
+        "supermarket"
+      ],
+      "rate": "5%",
+      "highlight": "用 Apple Pay、Google Pay 或 Samsung Pay 零售簽賬，額外 5% 現金回贈",
+      "highlight_en": "Extra 5% cash rebate on retail spending with Apple Pay, Google Pay or Samsung Pay",
+      "conditions": [
+        "每月最多 HK$100，即係大約首 HK$2,000 簽賬",
+        "冇最低簽賬要求",
+        "八達通增值、電子錢包增值、網上繳費不計"
+      ],
+      "conditions_en": [
+        "Capped at HK$100 a month, or roughly the first HK$2,000 of spending",
+        "No minimum spending",
+        "Octopus top-ups, e-wallet top-ups and online bill payments excluded"
+      ],
+      "start": null,
+      "expiry": "2027-12-31",
+      "url": "https://www.bochk.com/dam/boccreditcard/sogo_doc/sogocard_tnc_tc.pdf",
+      "verifiedOn": "2027-01-02"
+    },
+    {
+      "title": "中銀 Bliss Card",
+      "title_en": "BOC Bliss Card",
+      "type": "信用卡",
+      "type_en": "Credit card",
+      "categories": [
+        "online"
+      ],
+      "rate": "高達 6%",
+      "rate_en": "Up to 6%",
+      "highlight": "網上簽賬 10 倍積分（約 4%），指定網上商戶 15 倍積分（約 6%）",
+      "highlight_en": "10X points (about 4%) on online spending and 15X points (about 6%) at designated online merchants",
+      "conditions": [
+        "每月首 HK$10,000 網上簽賬；每月最多 150,000 積分",
+        "每月滿 HK$2,000 嘅簽賬要求，豁免至 2027-06-30",
+        "BoC Pay+、AlipayHK、WeChat Pay HK 不計"
+      ],
+      "conditions_en": [
+        "First HK$10,000 of online spending a month; capped at 150,000 points a month",
+        "The HK$2,000 monthly spending requirement is waived until 2027-06-30",
+        "BoC Pay+, AlipayHK and WeChat Pay HK excluded"
+      ],
+      "start": "2027-01-01",
+      "expiry": "2027-06-30",
+      "url": "https://www.bochk.com/dam/boccreditcard/BLISS/Offer_TnC_TC.pdf",
+      "verifiedOn": "2027-01-02"
+    },
+    {
+      "title": "中銀 Cheers Card",
+      "title_en": "BOC Cheers Card",
+      "type": "信用卡",
+      "type_en": "Credit card",
+      "categories": [
+        "dining",
+        "travel"
+      ],
+      "rate": "高達 4%",
+      "rate_en": "Up to 4%",
+      "highlight": "本地餐飲、寵物生活同外幣簽賬：Visa Infinite 10 倍積分（約 4%），Visa Signature 8 倍積分（約 3.2%）",
+      "highlight_en": "Local dining, pet and foreign currency spending: 10X points (about 4%) on Visa Infinite, 8X points (about 3.2%) on Visa Signature",
+      "conditions": [
+        "每月累積零售簽賬滿 HK$5,000",
+        "Visa Infinite 每月最多 300,000 積分",
+        "首年免年費；BoC Pay+、AlipayHK、WeChat Pay HK 不計"
+      ],
+      "conditions_en": [
+        "Retail spending of HK$5,000 a month",
+        "Visa Infinite capped at 300,000 points a month",
+        "First-year fee waived; BoC Pay+, AlipayHK and WeChat Pay HK excluded"
+      ],
+      "start": "2027-01-01",
+      "expiry": "2027-06-30",
+      "url": "https://www.bochk.com/dam/boccreditcard/cheers_TnC_TC.pdf",
+      "verifiedOn": "2027-01-02"
+    },
+    {
+      "title": "建行（亞洲）信用卡：「飛」常賞",
+      "title_en": "CCB (Asia) credit cards: overseas spending rewards",
+      "type": "信用卡",
+      "type_en": "Credit card",
+      "categories": [
+        "travel",
+        "online"
+      ],
+      "rate": "高達 6%",
+      "rate_en": "Up to 6%",
+      "highlight": "海外同網上外幣簽賬：累積 HK$4,000 至 HK$7,999 有 4%，HK$8,000 或以上有 6%",
+      "highlight_en": "Overseas and online foreign currency spending: 4% for HK$4,000 to HK$7,999 in total, 6% for HK$8,000 or more",
+      "conditions": [
+        "要用手機銀行登記，名額首 4,000 名",
+        "只計單一簽賬滿 HK$500 嘅交易",
+        "整個推廣期最多 HK$500；保費、電子錢包不計"
+      ],
+      "conditions_en": [
+        "Register in mobile banking; first 4,000 registrants",
+        "Only single transactions of HK$500 or more count",
+        "Capped at HK$500 for the whole period; insurance premiums and e-wallets excluded"
+      ],
+      "start": "2027-01-01",
+      "expiry": "2027-02-28",
+      "url": "https://www.asia.ccb.com/hongkong_tc/personal/credit_cards/promotions/overseas_spending/mb_index.html",
+      "verifiedOn": "2027-01-02"
+    },
+    {
+      "title": "建行（亞洲）TRAVO Mastercard",
+      "title_en": "CCB (Asia) TRAVO Mastercard",
+      "type": "信用卡",
+      "type_en": "Credit card",
+      "categories": [
+        "travel",
+        "dining"
+      ],
+      "rate": "高達 4%",
+      "rate_en": "Up to 4%",
+      "highlight": "外幣簽賬高達 4%（包括網上外幣簽賬），本地餐飲高達 2%",
+      "highlight_en": "Up to 4% on foreign currency spending, including online, and up to 2% on local dining",
+      "conditions": [
+        "要用網上或手機銀行登記，登記當日起生效",
+        "整個推廣期上限：外幣額外 225,000 分，本地餐飲額外 50,000 分",
+        "酒席、酒店內食肆同電子錢包增值不計"
+      ],
+      "conditions_en": [
+        "Register in online or mobile banking; effective from the day of registration",
+        "Caps for the whole period: 225,000 extra points on foreign currency and 50,000 extra points on local dining",
+        "Banquets, restaurants inside hotels and e-wallet top-ups excluded"
+      ],
+      "start": "2027-01-01",
+      "expiry": "2027-06-30",
+      "url": "https://www.asia.ccb.com/hongkong_tc/personal/credit_cards/travoworld.html",
+      "verifiedOn": "2027-01-02"
+    },
+    {
+      "title": "東亞銀行 BEA GOAL 信用卡",
+      "title_en": "BEA GOAL Credit Card",
+      "type": "信用卡",
+      "type_en": "Credit card",
+      "categories": [
+        "transport",
+        "travel",
+        "online"
+      ],
+      "rate": "額外 6%",
+      "rate_en": "Extra 6%",
+      "highlight": "指定巴士、的士 App、油站同旅遊額外 6%；指定娛樂額外 5%；網購同 Apple Pay／Google Pay 額外 4%",
+      "highlight_en": "Extra 6% on designated buses, taxi apps, petrol stations and travel; extra 5% on designated entertainment; extra 4% on online shopping and Apple Pay/Google Pay",
+      "conditions": [
+        "每月累積合資格簽賬滿 HK$2,000",
+        "每月最多 HK$200",
+        "Uber 同超市不計"
+      ],
+      "conditions_en": [
+        "Eligible spending of HK$2,000 a month",
+        "Capped at HK$200 a month",
+        "Uber and supermarkets excluded"
+      ],
+      "start": "2025-01-01",
+      "expiry": "2027-03-31",
+      "url": "https://www.hkbea.com/pdf/tc/credit-card/master-reward-tnc_tc.pdf",
+      "verifiedOn": "2027-01-02"
+    },
+    {
+      "title": "東亞銀行 i-Titanium 信用卡",
+      "title_en": "BEA i-Titanium Card",
+      "type": "信用卡",
+      "type_en": "Credit card",
+      "categories": [
+        "online"
+      ],
+      "rate": "4%",
+      "highlight": "網購同手機付款 4%（0.4% 現金回贈＋3.6% i-Dollar）",
+      "highlight_en": "4% on online shopping and mobile payments (0.4% cash rebate plus 3.6% i-Dollar)",
+      "conditions": [
+        "每月累積簽賬滿 HK$2,000",
+        "每月最多 HK$300 i-Dollar"
+      ],
+      "conditions_en": [
+        "Spending of HK$2,000 a month",
+        "Capped at HK$300 i-Dollar a month"
+      ],
+      "start": "2025-01-01",
+      "expiry": "2027-03-31",
+      "url": "https://www.hkbea.com/pdf/tc/credit-card/master-reward-tnc_tc.pdf",
+      "verifiedOn": "2027-01-02"
+    },
+    {
+      "title": "信銀國際 Motion 信用卡",
+      "title_en": "CNCBI Motion Credit Card",
+      "type": "信用卡",
+      "type_en": "Credit card",
+      "categories": [
+        "dining",
+        "online"
+      ],
+      "rate": "6%",
+      "highlight": "食肆同網上簽賬 6% 現金回贈",
+      "highlight_en": "6% cash rebate on dining and online spending",
+      "conditions": [
+        "每月累積零售簽賬滿 HK$3,800",
+        "額外回贈每月最多 HK$200",
+        "AlipayHK、WeChat Pay HK、保費同網上超市不計"
+      ],
+      "conditions_en": [
+        "Retail spending of HK$3,800 a month",
+        "Extra rebate capped at HK$200 a month",
+        "AlipayHK, WeChat Pay HK, insurance premiums and online supermarkets excluded"
+      ],
+      "start": "2027-01-01",
+      "expiry": "2027-01-31",
+      "url": "https://www.cncbinternational.com/_document/personal/motion_credit_card/tc/motion_cardcvp_tnc_tc.pdf",
+      "verifiedOn": "2027-01-02"
+    },
+    {
+      "title": "信銀國際大灣區雙幣信用卡",
+      "title_en": "CNCBI GBA Dual Currency Credit Card",
+      "type": "信用卡",
+      "type_en": "Credit card",
+      "categories": [
+        "travel"
+      ],
+      "rate": "高達 10%",
+      "rate_en": "Up to 10%",
+      "highlight": "人民幣簽賬同雲閃付 App 簽賬 4%；單一人民幣簽賬滿 CNY4,000 再加 6%",
+      "highlight_en": "4% on RMB spending and UnionPay App payments; a further 6% on single RMB transactions of CNY4,000 or more",
+      "conditions": [
+        "每月喺本地實體店簽賬滿 HK$2,000",
+        "4% 部分每月最多 HK$150；額外 6% 部分每月最多 HK$250",
+        "只限主卡；微信支付、支付寶不計"
+      ],
+      "conditions_en": [
+        "Spending of HK$2,000 a month in local physical stores",
+        "The 4% part is capped at HK$150 a month and the extra 6% part at HK$250 a month",
+        "Principal cards only; WeChat Pay and Alipay excluded"
+      ],
+      "start": "2027-01-01",
+      "expiry": "2027-06-30",
+      "url": "https://www.cncbinternational.com/_document/personal/credit-cards/gba_10percent_tncs_tc.pdf",
+      "verifiedOn": "2027-01-02"
+    },
+    {
+      "title": "DBS COMPASS VISA：電子錢包簽賬",
+      "title_en": "DBS COMPASS VISA: e-wallet spending",
+      "type": "信用卡",
+      "type_en": "Credit card",
+      "categories": [
+        "dining",
+        "supermarket"
+      ],
+      "rate": "3%",
+      "highlight": "綁定支付寶、AlipayHK 或微信支付零售簽賬 3% DBS$ 回贈",
+      "highlight_en": "3% DBS$ rebate on retail spending through Alipay, AlipayHK or WeChat Pay",
+      "conditions": [
+        "要用 DBS Card+ App 登記 2027 年計劃",
+        "單一淨簽賬滿 HK$300",
+        "額外獎賞每月最多 HK$200 DBS$；首年免年費"
+      ],
+      "conditions_en": [
+        "Register for the 2027 programme in the DBS Card+ app",
+        "Single net transactions of HK$300 or more",
+        "Extra reward capped at HK$200 DBS$ a month; first-year fee waived"
+      ],
+      "start": "2027-01-01",
+      "expiry": "2027-06-30",
+      "url": "https://www.dbs.com.hk/personal-zh/promotion/CV-COMtoSpend",
+      "verifiedOn": "2027-01-02"
     }
   ]
 }
